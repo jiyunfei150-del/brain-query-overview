@@ -302,6 +302,32 @@
   .floop-t { font-size: 13.5px; font-weight: 800; color: var(--brand-deep); margin: 0 4px 10px; }
   .fjump { border: 1.3px dashed #2563EB; background: #FFFFFF; border-radius: 12px; padding: 10px 16px; margin-top: 10px; font-size: 13.8px; color: var(--brand-deep); }
   @media (max-width: 960px) { .fs { grid-template-columns: 44px 1fr; } .fs-call { grid-column: 1 / -1; } }
+
+  /* Full Flow (column) */
+  .flow-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; font-size: 13px; color: var(--ink-2); }
+  .who { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; white-space: nowrap; margin-right: 6px; }
+  .w-user { background: #FFFFFF; color: #334155; border: 1.2px solid #94A3B8; }
+  .w-srv { background: #E2E8F0; color: #334155; }
+  .w-small { background: #DBEAFE; color: #1D4ED8; }
+  .w-ext { background: #334155; color: #FFFFFF; }
+  .w-int { background: #2563EB; color: #FFFFFF; }
+  .fs {
+    display: grid; grid-template-columns: 44px 1fr 340px; gap: 18px; align-items: start;
+    background: #FFFFFF; border: 1.3px solid var(--border); border-radius: 16px; padding: 18px 20px;
+  }
+  .fs-n { width: 36px; height: 36px; border-radius: 10px; background: var(--brand); color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .fs h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 4px; }
+  .fs p, .fs ul { font-size: 14.2px; color: var(--ink-2); line-height: 1.65; }
+  .fs ul { padding-left: 18px; }
+  .fs-call { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; font-size: 13.2px; color: var(--ink-2); line-height: 1.9; }
+  .fs-call b.k { display: block; font-size: 11.5px; color: var(--brand); letter-spacing: 0.3px; line-height: 1.6; }
+  .fs-call code { font-family: ui-monospace, Consolas, monospace; font-size: 12.2px; font-weight: 700; color: var(--brand-deep); background: var(--brand-soft); padding: 1px 5px; border-radius: 4px; }
+  .fa { text-align: center; color: #64748B; font-size: 13px; font-weight: 700; padding: 7px 0; line-height: 1.4; }
+  .fa::before { content: "\25BC"; display: block; color: var(--brand); font-size: 12px; }
+  .floop { border: 2px dashed #93C5FD; border-radius: 20px; padding: 14px; background: #F0F7FF; }
+  .floop-t { font-size: 13.5px; font-weight: 800; color: var(--brand-deep); margin: 0 4px 10px; }
+  .fjump { border: 1.3px dashed #2563EB; background: #FFFFFF; border-radius: 12px; padding: 10px 16px; margin-top: 10px; font-size: 13.8px; color: var(--brand-deep); }
+  @media (max-width: 960px) { .fs { grid-template-columns: 44px 1fr; } .fs-call { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -325,22 +351,22 @@
       <span class="hero-kicker">brain-query · 系统说明</span>
       <span class="hero-meta">系统分层 · 数据安全边界 · 提问全流程</span>
     </div>
-    <h1>智能问数：用大白话提问，直接拿到数据结论</h1>
-    <p class="hero-lead">一句话介绍：这是一个公司内部的<b>数据问答助手</b>。业务同学像聊天一样提问，系统<b>自己找到对应的指标和数据表、查出数据，再用图表和文字把结论讲清楚</b>。查数用的是提问人自己的权限，最后看完整结果、写结论的是公司内网模型。</p>
+    <h1>智能问数引擎：自然语言查数与分析</h1>
+    <p class="hero-lead">一句话概括：面向业务同学的公司内部<b>智能问数平台</b>。用自然语言提问，系统<b>自动匹配指标与数据表、完成查询，并以图表和文字给出结论</b>。查数沿用提问人本人的权限，完整结果由公司内网模型分析成文。</p>
     <div class="summary-strip">
       <div class="sum-item">
-        <div class="sum-k">01 · 快而省</div>
-        <div class="sum-v">按问题难度分开处理</div>
-        <div class="sum-d">先判断问题是简单、一般还是复杂，简单题用轻量模型快速回答，复杂题才用更强的模型。</div>
+        <div class="sum-k">01 · 效率与成本</div>
+        <div class="sum-v">按问题复杂度分级处理</div>
+        <div class="sum-d">先评估问题复杂度，简单问题使用轻量模型快速响应，复杂问题调用更强的模型。</div>
       </div>
       <div class="sum-item">
-        <div class="sum-k">02 · 准而安全</div>
-        <div class="sum-v">按统一指标定义查数</div>
-        <div class="sum-d">指标怎么算以平台登记的定义为准；SQL 执行前要过 7 项安全检查；大批量明细不交给外部模型。</div>
+        <div class="sum-k">02 · 准确与安全</div>
+        <div class="sum-v">以统一指标定义查数</div>
+        <div class="sum-d">指标计算以平台登记的定义为准；SQL 执行前要过 7 项安全检查；大批量明细不交给外部模型。</div>
       </div>
       <div class="sum-item">
-        <div class="sum-k">03 · 稳而可查</div>
-        <div class="sum-v">有备用引擎，有运行记录</div>
+        <div class="sum-k">03 · 稳定与可追溯</div>
+        <div class="sum-v">备用引擎与运行记录</div>
         <div class="sum-d">主力引擎之外保留备用引擎可切换；每一次问答都有记录，后台自动抽查回答质量。</div>
       </div>
     </div>
@@ -362,9 +388,9 @@
       </div>
     </div>
     <div class="read-guide">
-      <div class="rg-item"><div class="rg-n">1</div><div><b>从上往下分四层</b><span>从哪里提问 → 怎么判断和分流 → 怎么查数出结论 → 靠哪些知识和数据。</span></div></div>
-      <div class="rg-item"><div class="rg-n">2</div><div><b>中间的红色虚线</b><span>左边由外部大模型想办法、写 SQL；右边在公司内网查数、写结论。</span></div></div>
-      <div class="rg-item"><div class="rg-n">3</div><div><b>最下面一层是底子</b><span>指标定义和表信息每天自动更新，问答过程留有记录可以复查。</span></div></div>
+      <div class="rg-item"><div class="rg-n">1</div><div><b>从上往下分四层</b><span>提问入口 → 判断与分流 → 查数与出结论 → 知识和数据。</span></div></div>
+      <div class="rg-item"><div class="rg-n">2</div><div><b>中间的红色虚线</b><span>左侧由外部大模型分析问题、编写 SQL；右侧在公司内网查数、生成结论。</span></div></div>
+      <div class="rg-item"><div class="rg-n">3</div><div><b>最下层是基础支撑</b><span>指标定义和表信息每天自动更新，问答过程留有记录可以复查。</span></div></div>
     </div>
   </section>
 
@@ -380,23 +406,23 @@
     <div class="layer-block">
       <div class="lb-head">
         <div class="lb-title"><span class="lb-pill">第一层</span><h3>提问入口（01–03）</h3></div>
-        <span class="lb-oneliner">用户可以从哪里提问</span>
+        <span class="lb-oneliner">多场景接入</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
           <div class="nr-name"><span class="nr-num b">01</span><span class="nr-title">网页对话问数</span></div>
           <div class="nr-what">主要入口（BOKE 平台）。可以直接打字提问、接着追问、上传图片或表格；也可以按固定的分析模板（技能）生成完整报告，或几个项目一起查了汇总。</div>
-          <div class="nr-val"><b>好处</b>以前要排队找人取数，现在自己问就能拿到。</div>
+          <div class="nr-val"><b>好处</b>由排期取数转为自助分析。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">02</span><span class="nr-title">飞书问数与定时推送</span></div>
           <div class="nr-what">在飞书群里或私聊 @ 机器人就能问；日报、周报可以设定时间自动推送；结果可以转成飞书文档，或导出 CSV / HTML / PDF。</div>
-          <div class="nr-val"><b>好处</b>不用换工具，结论直接发到群里和文档里。</div>
+          <div class="nr-val"><b>好处</b>融入日常办公，结论直达群聊与文档。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">03</span><span class="nr-title">对外接口与独立服务</span></div>
           <div class="nr-what">其他开发工具和智能体可以通过标准接口（MCP）调用问数能力；「SQL 智能助手」和「知识问答」单独部署，共用同一套知识。</div>
-          <div class="nr-val"><b>好处</b>一套能力多处用，一个出问题不影响另一个。</div>
+          <div class="nr-val"><b>好处</b>能力复用，各服务互不影响。</div>
         </div>
       </div>
     </div>
@@ -404,12 +430,12 @@
     <div class="layer-block blue-head">
       <div class="lb-head">
         <div class="lb-title"><span class="lb-pill">第二层</span><h3>判断与分流（04–06）</h3></div>
-        <span class="lb-oneliner">先看问题有多难，再决定用多大力气回答</span>
+        <span class="lb-oneliner">先评估复杂度，再匹配处理资源</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">04</span><span class="nr-title">难度判断与资料排序</span></div>
-          <div class="nr-what">用一个很小的判断模型（JEV）快速回答几个问题：这题有多难；如果是追问，改的是时间、维度还是指标；找到的指标和表里哪些最相关。</div>
+          <div class="nr-what">用一个很小的判断模型（JEV）快速回答几个问题：问题的复杂度；如果是追问，改的是时间、维度还是指标；找到的指标和表里哪些最相关。</div>
           <div class="nr-val"><b>好处</b>先把最可能用到的指标和表排在前面，少选错表。</div>
         </div>
         <div class="nrow">
@@ -428,18 +454,18 @@
     <div class="layer-block blue-head">
       <div class="lb-head">
         <div class="lb-title"><span class="lb-pill">第三层</span><h3>查数与出结论（07–10）</h3></div>
-        <span class="lb-oneliner">想办法的和看完整数据的分开</span>
+        <span class="lb-oneliner">分析编排与数据处理分离</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">07</span><span class="nr-title">问数引擎</span></div>
-          <div class="nr-what">负责安排“先查什么、再查什么”。主力是 <b>CC（Claude Code）</b>，可以提前备好连接、把复杂问题拆成最多 3 路同时查；另有 codex、react 作备用，agy 在试用。</div>
+          <div class="nr-what">负责编排查询与分析步骤。主力是 <b>CC（Claude Code）</b>，可以提前备好连接、把复杂问题拆成最多 3 路同时查；另有 codex、react 作备用，agy 在试用。</div>
           <div class="nr-val"><b>好处</b>复杂问题能一步步查深，也不依赖某一家模型。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">08</span><span class="nr-title">查数工具与计算区</span></div>
           <div class="nr-what">几个引擎共用同一套工具：查指标定义、查表结构、写并执行 SQL。查回来的数据放进本次问答专用的临时计算区（DuckDB），同比、环比、归因都在里面用代码算。</div>
-          <div class="nr-val"><b>好处</b>数字是算出来的，不是模型心算的。</div>
+          <div class="nr-val"><b>好处</b>数值由代码计算，避免模型估算出错。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num b">09</span><span class="nr-title">SQL 安全检查与查数</span></div>
@@ -457,7 +483,7 @@
     <div class="layer-block">
       <div class="lb-head">
         <div class="lb-title"><span class="lb-pill">第四层</span><h3>知识和数据（11–14）</h3></div>
-        <span class="lb-oneliner">回答得准不准，靠这一层</span>
+        <span class="lb-oneliner">决定回答准确性的基础</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
@@ -486,12 +512,12 @@
     <div class="layer-block red-block">
       <div class="lb-head">
         <div class="lb-title"><span class="lb-pill">数据安全</span><h3>外部模型和内网模型的分工</h3></div>
-        <span class="lb-oneliner">外部模型负责想办法，内网模型负责看完整数据</span>
+        <span class="lb-oneliner">外部模型负责分析与写 SQL，内网模型处理完整数据</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">左侧</span><span class="nr-title">外部大模型</span></div>
-          <div class="nr-what">理解问题、决定查什么、写 SQL。能看到：问题、表结构、指标定义、<b>查询结果的少量内容</b>（15 行以内的结果整份可见，更多行的只给首尾共 3 行加各列统计）。<b>看不到</b>登录身份信息和大批量明细。</div>
+          <div class="nr-what">理解问题、规划查询、编写 SQL。能看到：问题、表结构、指标定义、<b>查询结果的少量内容</b>（15 行以内的结果整份可见，更多行的只给首尾共 3 行加各列统计）。<b>看不到</b>登录身份信息和大批量明细。</div>
           <div class="nr-val"><b>安全做法</b>需要看明细时，转给内网模型读，只把归纳结果交回。</div>
         </div>
         <div class="nrow">
@@ -513,14 +539,14 @@
     </div>
     <div class="wf-grid">
       <div class="wfc">
-        <div class="wfc-top"><span class="wfc-num">01</span><span class="wfc-zone">进门</span></div>
+        <div class="wfc-top"><span class="wfc-num">01</span><span class="wfc-zone">接入</span></div>
         <h3>接收问题，核对身份</h3>
-        <p>确认是谁、问哪个项目，读出之前聊过什么、记过什么偏好。</p>
+        <p>确认提问人与项目，加载历史对话和个人偏好。</p>
       </div>
       <div class="wfc">
         <div class="wfc-top"><span class="wfc-num">02</span><span class="wfc-zone">分流</span></div>
         <h3>判断难度</h3>
-        <p>分成低、中、高三档。特别简单的走快速通道，跳过第 3 步。</p>
+        <p>分成低、中、高三档。命中快速通道的问题跳过第 3 步。</p>
       </div>
       <div class="wfc">
         <div class="wfc-top"><span class="wfc-num">03</span><span class="wfc-zone">外部模型</span></div>
@@ -545,11 +571,11 @@
       <div class="sec-eyebrow">第四部分</div>
       <div class="sec-row">
         <h2>四、问数主流程用到的工具</h2>
-        <span class="sec-sub">工具就是模型能调用的“动作”，这里只列回答问题时主要用到的</span>
+        <span class="sec-sub">工具指模型可调用的操作，仅列问答主流程部分</span>
       </div>
     </div>
     <div class="tools-intro">
-      <p>模型本身只会思考和写字，<b>查资料、查数、计算都要靠工具完成</b>。常用的每次都带上，其余的模型用到时再取，这样每次发给模型的内容更少。查数类工具一律按提问人本人的权限执行，模型拿不到登录信息。</p>
+      <p>模型负责理解与规划，<b>资料检索、查数和计算由工具完成</b>。常用的每次都带上，其余的模型用到时再取，这样每次发给模型的内容更少。查数类工具一律按提问人本人的权限执行，模型拿不到登录信息。</p>
       <div class="tools-stat">
         <span class="t-pill">10 个常驻</span>
         <span class="t-pill">其余用到再取</span>
@@ -637,14 +663,14 @@
 
     <div class="fs">
       <div class="fs-n">1</div>
-      <div><h3>进入平台，提出问题</h3><p>选好项目，打字提问。可以上传附件，也可以指定快速/深度模式或分析模板。</p></div>
+      <div><h3>进入平台，提出问题</h3><p>选择项目，输入问题。可以上传附件，也可以指定快速/深度模式或分析模板。</p></div>
       <div class="fs-call"><b class="k">调用</b><span class="who w-user">用户</span>BOKE 页面 → 问数接口 <code>/ask/stream</code></div>
     </div>
     <div class="fa">问题和登录信息传给后端</div>
 
     <div class="fs">
       <div class="fs-n">2</div>
-      <div><h3>核对身份和项目</h3><p>检查登录信息是否齐全、项目和项目编号是否对得上；同时提问的人太多时先排队。<b>每张表有没有权限，在第 7 步查数时按本人账号核对。</b></p></div>
+      <div><h3>核对身份和项目</h3><p>检查登录信息是否齐全、项目和项目编号是否对得上；并发超过上限时排队。<b>每张表有没有权限，在第 7 步查数时按本人账号核对。</b></p></div>
       <div class="fs-call"><b class="k">调用</b><span class="who w-srv">程序</span>身份与项目校验、并发排队</div>
     </div>
     <div class="fa">校验通过</div>
@@ -654,16 +680,16 @@
       <div><h3>准备背景信息</h3><p>固定本次提问的“当前时间”，读出本会话前几轮对话、个人记忆和个人知识、项目的业务规则。</p></div>
       <div class="fs-call"><b class="k">调用</b><span class="who w-srv">程序</span>对话记录（MySQL）、个人记忆、知识库</div>
     </div>
-    <div class="fa">下面几件事同时进行，节省等待时间</div>
+    <div class="fa">以下事项并行处理</div>
 
     <div class="fs">
       <div class="fs-n">4</div>
       <div><h3>判断难度，提前找资料</h3>
         <ul>
-          <li>判断这题是低、中、高哪一档（用户自己选了档就跳过；3 秒没判出来按固定规则分）</li>
+          <li>判断问题属于低、中、高哪一档（用户自己选了档就跳过；3 秒没判出来按固定规则分）</li>
           <li>按问题先找出相关指标</li>
-          <li>挑出可能用得上的分析模板</li>
-          <li>看能不能走快速通道</li>
+          <li>预选相关分析模板</li>
+          <li>判断是否适用快速通道</li>
         </ul>
       </div>
       <div class="fs-call"><b class="k">调用</b><span class="who w-small">小模型</span>JEV：分档、挑模板<br><span class="who w-srv">程序</span>指标检索（按语义查找）</div>
@@ -676,10 +702,10 @@
       <div><h3>按档位启动 CC</h3><p>按档位选模型和可用工具（默认低档 GLM、中档 Claude Sonnet、高档 Claude Opus，可在管理页调整），把问题、历史、时间和找到的指标一起交给模型。</p></div>
       <div class="fs-call"><b class="k">调用</b><span class="who w-srv">程序</span>CC 引擎（Claude Agent SDK），使用提前备好的连接</div>
     </div>
-    <div class="fa">模型开始干活</div>
+    <div class="fa">进入分析阶段</div>
 
     <div class="floop">
-      <div class="floop-t">分析循环（第 6–8 步）：查一次、看一次，信息不够就再查</div>
+      <div class="floop-t">分析循环（第 6–8 步）：逐步取数，信息不足时补查</div>
       <div class="fs">
         <div class="fs-n">6</div>
         <div><h3>理解问题，找指标和表</h3><p>模型自己理解用户想问什么（没有单独的“意图识别”模块），再去确认指标怎么算、数据在哪张表。</p></div>
@@ -694,11 +720,11 @@
       <div class="fa">结果样本和统计返回给模型</div>
       <div class="fs">
         <div class="fs-n">8</div>
-        <div><h3>看结果，决定下一步</h3><p>够回答了就收尾；不够就补查或再计算。需要看明细时交给内网模型读。高档复杂题可以分成最多 3 个子任务同时查。</p></div>
+        <div><h3>看结果，决定下一步</h3><p>信息充分则收尾，不足则补查或继续计算。需要看明细时交给内网模型读。高档复杂题可以分成最多 3 个子任务同时查。</p></div>
         <div class="fs-call"><b class="k">调用</b><span class="who w-ext">外部模型</span><br><code>sandbox_sql</code> <code>ml_analyze</code> <code>graph_context</code> 等；沙箱里跑脚本<br><span class="who w-int">内网模型</span><code>detail_read</code></div>
       </div>
     </div>
-    <div class="fa">数据查够了</div>
+    <div class="fa">取数完成</div>
 
     <div class="fs">
       <div class="fs-n">9</div>
@@ -709,14 +735,14 @@
 
     <div class="fs">
       <div class="fs-n">10</div>
-      <div><h3>写结论，画图，边生成边显示</h3><p>内网模型读完整结果写结论；程序按真实数据画图表和表格。主模型出不了稿时换备用的内网模型。</p></div>
+      <div><h3>写结论，画图，边生成边显示</h3><p>内网模型读完整结果写结论；程序按真实数据画图表和表格。主模型未能生成时切换备用内网模型。</p></div>
       <div class="fs-call"><b class="k">调用</b><span class="who w-int">内网模型</span>默认 GLM，备用 Qwen<br><span class="who w-srv">程序</span>图表绘制</div>
     </div>
     <div class="fa">结论展示给用户</div>
 
     <div class="fs">
       <div class="fs-n">11</div>
-      <div><h3>收尾</h3><p>保存本轮对话供追问使用，给出可以接着问的问题，记录过程和用量。用户还可以导出文件或转成飞书文档。</p></div>
+      <div><h3>收尾</h3><p>保存本轮对话供追问使用，给出追问建议，记录过程和用量。用户还可以导出文件或转成飞书文档。</p></div>
       <div class="fs-call"><b class="k">调用</b><span class="who w-srv">程序</span>对话记录、运行记录、后台质量抽查</div>
     </div>
   </section>
