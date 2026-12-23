@@ -227,6 +227,12 @@
   .t-list li { font-size: 13.8px; color: var(--ink-2); line-height: 1.55; padding-left: 14px; position: relative; }
   .t-list li::before { content: "•"; position: absolute; left: 0; top: 0; color: var(--brand); font-weight: 800; }
   .t-list li b { color: var(--ink); }
+  .t-list code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12.3px; font-weight: 700; color: var(--brand-deep);
+    background: var(--brand-soft); border: 1px solid #DBEAFE;
+    padding: 1px 6px; border-radius: 5px;
+  }
 
   footer {
     margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border);
@@ -532,12 +538,12 @@
           <span class="tc-sub">查得准的基础</span>
         </div>
         <ul class="t-list">
-          <li><b>指标口径召回：</b>检索权威指标定义、计算公式与业务说明</li>
-          <li><b>表结构与维度枚举：</b>语义定位目标表，加载字段元数据与枚举值</li>
-          <li><b>血缘与关系图谱：</b>查询表与指标间的血缘关联和推荐路径</li>
-          <li><b>SQL 真题库：</b>检索、引用或直跑已验证的历史优质真题</li>
-          <li><b>分析包与技能读取：</b>按需加载专题分析方法论（Skill / 分析包）</li>
-          <li><b>时间口径解析：</b>基于冻结北京时间统一解析“昨日 / 上周 / 同比窗”</li>
+          <li><code>recall_metrics</code><b>（指标口径召回）：</b>检索权威指标定义、计算公式与业务说明</li>
+          <li><code>load_metadata</code><b>（表结构与维度枚举）：</b>语义定位目标表，加载字段元数据与枚举值</li>
+          <li><code>graph_context</code><b>（血缘与关系图谱）：</b>查询表与指标间的血缘关联和推荐路径</li>
+          <li><code>bank</code><b>（SQL 真题库）：</b>检索、引用或直跑已验证的历史优质真题</li>
+          <li><code>analytical_tools</code> / <code>skill_read</code><b>（分析包与技能读取）：</b>按需加载专题分析方法论与业务 Skill</li>
+          <li><code>resolve_time</code><b>（时间口径解析）：</b>基于冻结北京时间统一解析“昨日 / 上周 / 同比窗”</li>
         </ul>
       </div>
 
@@ -547,12 +553,12 @@
           <span class="tc-sub">跑得稳的核心</span>
         </div>
         <ul class="t-list">
-          <li><b>权威口径编译 SQL：</b>登记指标优先走确定性编译，防止手工拼错口径</li>
-          <li><b>数仓执行与安全过门：</b>连过 7 道 SQL 安全护栏，按提问人凭据直查 StarRocks</li>
-          <li><b>平台元数据实时探测：</b>按个人权限直连查询平台探测最新表字段</li>
-          <li><b>表权限申权指引：</b>遇到无权查询的表自动登记并在结论末尾附申权链接</li>
-          <li><b>长查询任务管理：</b>后台异步等待、拉取执行回执或主动取消耗时查询</li>
-          <li><b>内网明细阅读：</b>确需核对敏感明细行时转交内网模型处理，严守数据红线</li>
+          <li><code>compile_sql</code><b>（权威口径编译 SQL）：</b>登记指标优先走确定性编译，防止手工拼错口径</li>
+          <li><code>execute_sql</code><b>（数仓执行与安全过门）：</b>连过 7 道 SQL 安全护栏，按提问人凭据直查 StarRocks</li>
+          <li><code>user_query</code><b>（平台元数据实时探测）：</b>按个人权限直连查询平台探测最新表字段</li>
+          <li><code>permission_link</code><b>（表权限申权指引）：</b>遇无权表自动登记并在结论末尾附申权链接</li>
+          <li><code>task_output</code> / <code>task_cancel</code><b>（长查询任务管理）：</b>后台异步等待、拉取回执或主动取消耗时查询</li>
+          <li><code>detail_read</code><b>（内网明细阅读）：</b>确需核对敏感明细行时转交内网模型处理，严守数据红线</li>
         </ul>
       </div>
 
@@ -562,11 +568,11 @@
           <span class="tc-sub">算得深的武器</span>
         </div>
         <ul class="t-list">
-          <li><b>同批 DuckDB 沙箱：</b>多步关联、同比环比、留存漏斗用代码算准，杜绝模型心算</li>
-          <li><b>统计归因与时序预测：</b>执行维度贡献度拆解、异常检测与趋势预测建模</li>
-          <li><b>多分支并发委托：</b>复杂异动归因自动拆成最多 3 路子任务并行下钻</li>
-          <li><b>分析过程追踪：</b>实时记录归因假设与验证进度，防止多步分析跑偏</li>
-          <li><b>结论写作指导：</b>向内网结论模型池传递结构化分析框架与表达重点</li>
+          <li><code>sandbox_sql</code><b>（同批 DuckDB 沙箱）：</b>多步关联、同比环比、留存漏斗用代码算准，杜绝模型心算</li>
+          <li><code>ml_analyze</code><b>（统计归因与时序预测）：</b>执行维度贡献度拆解、异常检测与趋势预测建模</li>
+          <li><code>delegate</code><b>（多分支并发委托）：</b>复杂异动归因自动拆成最多 3 路子任务并行下钻</li>
+          <li><code>track_analysis</code><b>（分析过程追踪）：</b>实时记录归因假设与验证进度，防止多步分析跑偏</li>
+          <li><code>conclude_brief</code><b>（结论写作指导）：</b>向内网结论模型池传递结构化分析框架与表达重点</li>
         </ul>
       </div>
 
@@ -576,11 +582,11 @@
           <span class="tc-sub">看得全的触角</span>
         </div>
         <ul class="t-list">
-          <li><b>飞书文档只读解析：</b>直接读取用户发来的飞书文档与附件内容作为分析上下文</li>
-          <li><b>Quick BI 看板读取：</b>按提问人本人 QBI 权限直读线上看板数据，全流程不越线</li>
-          <li><b>内网视觉看图：</b>通过内网视觉模型解析用户上传的报表/界面截图</li>
-          <li><b>公网检索与 IP 归属地：</b>按开关补充版本公告、节假日或公网 IP 地域信息</li>
-          <li><b>高档示意图绘制：</b>复杂链路与机制按需生成清晰架构或流程示意图</li>
+          <li><code>feishu_read</code><b>（飞书文档只读解析）：</b>直接读取用户发来的飞书文档与附件内容作为分析上下文</li>
+          <li><code>qbi_read</code><b>（Quick BI 看板读取）：</b>按提问人本人 QBI 权限直读线上看板数据，全流程不越线</li>
+          <li><code>view_image</code><b>（内网视觉看图）：</b>通过内网视觉模型解析用户上传的报表/界面截图</li>
+          <li><code>web_search</code> / <code>ip_location</code><b>（公网检索与 IP 归属地）：</b>按开关补充版本公告、节假日或公网 IP 地域信息</li>
+          <li><code>draw_diagram</code> / <code>generate_image</code><b>（示意图与配图生成）：</b>复杂机制按需绘制高清架构/流程示意图与配图</li>
         </ul>
       </div>
 
@@ -590,10 +596,11 @@
           <span class="tc-sub">用得顺的闭环</span>
         </div>
         <ul class="t-list">
-          <li><b>一键转飞书云文档：</b>将本轮问数分析结论直接排版同步为可分享飞书文档</li>
-          <li><b>文件导出与会话文件管理：</b>即时导出 CSV / HTML / PDF，按会话隔离读写与清理</li>
-          <li><b>定时订阅任务管理：</b>对话内直接查询、新建、编辑或启停定时数据推送任务</li>
-          <li><b>多轮上下文与个人记忆：</b>回溯历史轮次，按人记住或忘掉个人分析习惯与口径偏好</li>
+          <li><code>feishu_doc</code><b>（一键转飞书云文档）：</b>将本轮问数分析结论直接排版同步为可分享飞书文档</li>
+          <li><code>export_file</code> / <code>session_files</code><b>（文件导出与会话文件管理）：</b>即时导出 CSV / HTML / PDF，按会话隔离读写与清理</li>
+          <li><code>subscription</code><b>（定时订阅任务管理）：</b>对话内直接查询、新建、编辑或启停定时数据推送任务</li>
+          <li><code>session_context</code><b>（多轮会话回溯）：</b>读取历史轮次上下文与前序结论，保障多轮追问连贯</li>
+          <li><code>memory_read</code> / <code>memory_write</code><b>（个人项目记忆）：</b>按人记住或忘掉个人分析习惯与口径偏好</li>
         </ul>
       </div>
 
@@ -603,10 +610,10 @@
           <span class="tc-sub">扩得活的机制</span>
         </div>
         <ul class="t-list">
-          <li><b>工具按需发现与调用：</b>低频工具动态检索挂载，避免一次塞入过多工具撑爆上下文</li>
-          <li><b>5 大聚合门面：</b>将记忆、任务、工具、飞书、文件聚合分派，精简模型调用面</li>
-          <li><b>热插拔内置插件：</b>知识库、日志调查、源码读取按配置热启停，生效无需重启</li>
-          <li><b>核心保护契约：</b>严格禁止任何插件覆盖宿主核心业务与安全控制工具</li>
+          <li><code>search_tools</code> / <code>call_tool</code><b>（工具按需发现与调用）：</b>低频工具动态检索挂载，避免撑爆模型上下文</li>
+          <li><code>memory</code> / <code>task</code> / <code>tools</code> / <code>feishu</code> / <code>files</code><b>（5 大聚合门面）：</b>按 action 聚合分派同类高频工具，精简调用面</li>
+          <li><code>bq-knowledge</code> / <code>bq-logs</code> / <code>bq-source</code><b>（热插拔内置插件）：</b>知识库、日志调查、源码读取按配置热启停，生效无需重启</li>
+          <li><code>plugin_skill</code><b>（插件技能加载与核心保护）：</b>按需挂载插件技能，严禁任何插件覆盖宿主核心安全与业务工具</li>
         </ul>
       </div>
     </div>
