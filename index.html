@@ -234,68 +234,27 @@
     padding: 1px 6px; border-radius: 5px;
   }
 
-  /* Tier Tool Lighting Matrix */
-  .tier-section {
-    margin-top: 24px; background: #FFFFFF; border: 1.4px solid var(--border);
-    border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+  /* Inline Tier Badges on Tools */
+  .tb {
+    display: inline-block; font-size: 11px; font-weight: 800; line-height: 1.3;
+    padding: 1.5px 7px; border-radius: 999px; margin: 0 3px 0 4px; vertical-align: 1px;
+    white-space: nowrap;
   }
-  .ts-head {
-    padding: 18px 24px; background: #F0F7FF; border-bottom: 1px solid var(--brand-border);
-    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
-  }
-  .ts-head h3 { font-size: 18px; font-weight: 800; color: var(--ink); }
-  .ts-head span { font-size: 13.5px; color: var(--brand-deep); font-weight: 600; }
+  .tb-core { background: var(--brand); color: #FFFFFF; }
+  .tb-all { background: #F1F5F9; color: #475569; border: 1px solid #CBD5E1; }
+  .tb-mid { background: #DBEAFE; color: #1D4ED8; border: 1px solid #93C5FD; }
+  .tb-high { background: #1E3A8A; color: #FFFFFF; }
+  .tb-sys { background: #FFFFFF; color: #64748B; border: 1px dashed #94A3B8; }
 
-  .core-strip {
-    padding: 16px 24px; background: #F8FAFC; border-bottom: 1px solid var(--border);
+  .tier-legend {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    background: #FFFFFF; border: 1.2px solid var(--border); border-radius: 12px;
+    padding: 11px 18px; margin-bottom: 16px; font-size: 12.8px; color: var(--ink-2);
   }
-  .cs-title { font-size: 13.5px; font-weight: 800; color: var(--ink); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .cs-tag { font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: #E2E8F0; color: #334155; }
-  .pill-wrap { display: flex; flex-wrap: wrap; gap: 7px; }
-  .tp {
-    font-size: 12.2px; color: var(--ink-2); background: #FFFFFF; border: 1px solid var(--border-strong);
-    padding: 4px 9px; border-radius: 7px; line-height: 1.3;
-  }
-  .tp code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px; font-weight: 800; color: var(--brand-deep); margin-right: 2px;
-  }
-
-  .tier-cols { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .tcol { padding: 20px 22px; border-right: 1px solid var(--border); display: flex; flex-direction: column; gap: 10px; }
-  .tcol:last-child { border-right: none; }
-  .tcol.mid { background: #FAFBFD; }
-  .tcol.high { background: #F4F8FF; }
-  .tcol-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .tcol-badge { font-size: 13px; font-weight: 800; padding: 3px 11px; border-radius: 999px; background: #E2E8F0; color: #334155; }
-  .tcol.mid .tcol-badge { background: var(--brand); color: #FFFFFF; }
-  .tcol.high .tcol-badge { background: var(--brand-deep); color: #FFFFFF; }
-  .tcol-delta { font-size: 12px; font-weight: 700; color: var(--muted); }
-  .tcol.mid .tcol-delta, .tcol.high .tcol-delta { color: var(--brand); }
-  .tcol-desc { font-size: 13.2px; color: var(--muted); line-height: 1.5; }
-  .tcol-list { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
-  .tcol-list li { font-size: 13px; color: var(--ink-2); line-height: 1.48; padding-left: 13px; position: relative; }
-  .tcol-list li::before { content: "•"; position: absolute; left: 0; color: var(--brand); font-weight: 800; }
-  .tcol-list code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px; font-weight: 700; color: var(--brand-deep);
-    background: #FFFFFF; border: 1px solid #DBEAFE; padding: 1px 5px; border-radius: 4px;
-  }
-  .tcol-note {
-    margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--border);
-    font-size: 12.2px; color: var(--muted); line-height: 1.45;
-  }
-
-  .named-foot {
-    padding: 14px 24px; background: #FFFFFF; border-top: 1px solid var(--border);
-    font-size: 13.5px; color: var(--ink-2); line-height: 1.6;
-  }
-  .named-foot b { color: var(--brand-deep); }
-  .named-foot code {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 12px; font-weight: 700; color: var(--brand-deep);
-    background: var(--brand-soft); padding: 1px 5px; border-radius: 4px;
-  }
+  .tl-items { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; }
+  .tl-item { display: inline-flex; align-items: center; gap: 4px; }
+  .tl-tip { font-size: 12.4px; color: var(--muted); }
+  .tl-tip b { color: var(--brand-deep); }
 
   footer {
     margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border);
@@ -312,9 +271,7 @@
   .lb-mask img { max-width: 96vw; max-height: 94vh; border-radius: 12px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
 
   @media (max-width: 960px) {
-    .summary-strip, .read-guide, .wf-grid, .tools-grid, .tier-cols { grid-template-columns: 1fr; }
-    .tcol { border-right: none; border-bottom: 1px solid var(--border); }
-    .tcol:last-child { border-bottom: none; }
+    .summary-strip, .read-guide, .wf-grid, .tools-grid { grid-template-columns: 1fr; }
     .nrow { grid-template-columns: 1fr; gap: 10px; }
     .hero { padding: 26px 22px; }
     .hero h1 { font-size: 26px; }
@@ -596,6 +553,16 @@
       </div>
     </div>
 
+    <div class="tier-legend">
+      <div class="tl-items">
+        <span class="tl-item"><span class="tb tb-core">三档常驻</span>低/中/高开轮直接挂载（10 个主干）</span>
+        <span class="tl-item"><span class="tb tb-all">全档按需</span>低/中/高按需点亮</span>
+        <span class="tl-item"><span class="tb tb-mid">中/高档</span>中档起解锁</span>
+        <span class="tl-item"><span class="tb tb-high">高档专属</span>高档解锁</span>
+      </div>
+      <span class="tl-tip"><b>兜底：</b>用户原话点名、上传附件或选分析包时跨档自动预先点亮</span>
+    </div>
+
     <div class="tools-grid">
       <div class="t-card hi">
         <div class="tc-head">
@@ -603,12 +570,14 @@
           <span class="tc-sub">查得准的基础</span>
         </div>
         <ul class="t-list">
-          <li><code>recall_metrics</code><b>（指标口径召回）：</b>检索权威指标定义、计算公式与业务说明</li>
-          <li><code>load_metadata</code><b>（表结构与维度枚举）：</b>语义定位目标表，加载字段元数据与枚举值</li>
-          <li><code>graph_context</code><b>（血缘与关系图谱）：</b>查询表与指标间的血缘关联和推荐路径</li>
-          <li><code>bank</code><b>（SQL 真题库）：</b>检索、引用或直跑已验证的历史优质真题</li>
-          <li><code>analytical_tools</code> / <code>skill_read</code><b>（分析包与技能读取）：</b>按需加载专题分析方法论与业务 Skill</li>
-          <li><code>resolve_time</code><b>（时间口径解析）：</b>基于冻结北京时间统一解析“昨日 / 上周 / 同比窗”</li>
+          <li><code>recall_metrics</code><b>（指标口径召回）</b><span class="tb tb-core">三档常驻</span>：检索权威指标定义、计算公式与业务说明</li>
+          <li><code>load_metadata</code><b>（表结构与维度枚举）</b><span class="tb tb-core">三档常驻</span>：语义定位目标表，加载字段元数据与枚举值</li>
+          <li><code>knowledge_read</code><b>（项目知识读取）</b><span class="tb tb-core">三档常驻</span>：检索项目文档、业务黑话与口径补充说明</li>
+          <li><code>resolve_time</code><b>（时间口径解析）</b><span class="tb tb-core">三档常驻</span>：基于冻结北京时间统一解析“昨日 / 上周 / 同比窗”</li>
+          <li><code>graph_context</code><b>（血缘与关系图谱）</b><span class="tb tb-mid">中/高档</span>：查询表与指标间的血缘关联和推荐路径</li>
+          <li><code>analytical_tools</code><b>（分析包方法论）</b><span class="tb tb-mid">中/高档</span>：按需加载专题分析框架与拆解套路</li>
+          <li><code>bank</code><b>（SQL 真题库）</b><span class="tb tb-all">全档按需</span>：检索、引用或直跑已验证的历史优质真题</li>
+          <li><code>skill_read</code><b>（业务技能读取）</b><span class="tb tb-all">全档按需</span>：加载专题 Skill 规范与报告模板</li>
         </ul>
       </div>
 
@@ -618,12 +587,12 @@
           <span class="tc-sub">跑得稳的核心</span>
         </div>
         <ul class="t-list">
-          <li><code>compile_sql</code><b>（权威口径编译 SQL）：</b>登记指标优先走确定性编译，防止手工拼错口径</li>
-          <li><code>execute_sql</code><b>（数仓执行与安全过门）：</b>连过 7 道 SQL 安全护栏，按提问人凭据直查 StarRocks</li>
-          <li><code>user_query</code><b>（平台元数据实时探测）：</b>按个人权限直连查询平台探测最新表字段</li>
-          <li><code>permission_link</code><b>（表权限申权指引）：</b>遇无权表自动登记并在结论末尾附申权链接</li>
-          <li><code>task_output</code> / <code>task_cancel</code><b>（长查询任务管理）：</b>后台异步等待、拉取回执或主动取消耗时查询</li>
-          <li><code>detail_read</code><b>（内网明细阅读）：</b>确需核对敏感明细行时转交内网模型处理，严守数据红线</li>
+          <li><code>compile_sql</code><b>（权威口径编译 SQL）</b><span class="tb tb-core">三档常驻</span>：登记指标优先走确定性编译，防止手工拼错口径</li>
+          <li><code>execute_sql</code><b>（数仓执行与安全过门）</b><span class="tb tb-core">三档常驻</span>：连过 7 道 SQL 安全护栏，按提问人凭据直查 StarRocks</li>
+          <li><code>task_output</code> / <code>task_cancel</code><b>（长查询任务管理）</b><span class="tb tb-core">三档常驻</span>：后台异步等待、拉取回执或主动取消耗时查询</li>
+          <li><code>user_query</code><b>（平台元数据实时探测）</b><span class="tb tb-all">全档按需</span>：按个人权限直连查询平台探测最新表字段</li>
+          <li><code>permission_link</code><b>（表权限申权指引）</b><span class="tb tb-all">全档按需</span>：遇无权表自动登记并在结论末尾附申权链接</li>
+          <li><code>detail_read</code><b>（内网明细阅读）</b><span class="tb tb-sys">外模专属</span>：确需核对敏感明细行时转交内网模型处理，严守数据红线</li>
         </ul>
       </div>
 
@@ -633,11 +602,11 @@
           <span class="tc-sub">算得深的武器</span>
         </div>
         <ul class="t-list">
-          <li><code>sandbox_sql</code><b>（同批 DuckDB 沙箱）：</b>多步关联、同比环比、留存漏斗用代码算准，杜绝模型心算</li>
-          <li><code>ml_analyze</code><b>（统计归因与时序预测）：</b>执行维度贡献度拆解、异常检测与趋势预测建模</li>
-          <li><code>delegate</code><b>（多分支并发委托）：</b>复杂异动归因自动拆成最多 3 路子任务并行下钻</li>
-          <li><code>track_analysis</code><b>（分析过程追踪）：</b>实时记录归因假设与验证进度，防止多步分析跑偏</li>
-          <li><code>conclude_brief</code><b>（结论写作指导）：</b>向内网结论模型池传递结构化分析框架与表达重点</li>
+          <li><code>sandbox_sql</code><b>（同批 DuckDB 沙箱）</b><span class="tb tb-core">三档常驻</span>：多步关联、同比环比、留存漏斗用代码算准，杜绝模型心算</li>
+          <li><code>conclude_brief</code><b>（结论写作指导）</b><span class="tb tb-core">三档常驻</span>：向内网结论模型池传递结构化分析框架与表达重点</li>
+          <li><code>ml_analyze</code><b>（统计归因与时序预测）</b><span class="tb tb-mid">中/高档</span>：执行维度贡献度拆解、异常检测与趋势预测建模</li>
+          <li><code>track_analysis</code><b>（分析过程追踪）</b><span class="tb tb-mid">中/高档</span>：实时记录归因假设与验证进度，防止多步分析跑偏</li>
+          <li><code>delegate</code><b>（多分支并发委托）</b><span class="tb tb-high">高档专属</span>：复杂异动归因自动拆成最多 3 路子任务并行下钻</li>
         </ul>
       </div>
 
@@ -647,11 +616,13 @@
           <span class="tc-sub">看得全的触角</span>
         </div>
         <ul class="t-list">
-          <li><code>feishu_read</code><b>（飞书文档只读解析）：</b>直接读取用户发来的飞书文档与附件内容作为分析上下文</li>
-          <li><code>qbi_read</code><b>（Quick BI 看板读取）：</b>按提问人本人 QBI 权限直读线上看板数据，全流程不越线</li>
-          <li><code>view_image</code><b>（内网视觉看图）：</b>通过内网视觉模型解析用户上传的报表/界面截图</li>
-          <li><code>web_search</code> / <code>ip_location</code><b>（公网检索与 IP 归属地）：</b>按开关补充版本公告、节假日或公网 IP 地域信息</li>
-          <li><code>draw_diagram</code> / <code>generate_image</code><b>（示意图与配图生成）：</b>复杂机制按需绘制高清架构/流程示意图与配图</li>
+          <li><code>feishu_read</code><b>（飞书文档只读解析）</b><span class="tb tb-all">全档按需</span>：直接读取用户发来的飞书文档与附件内容作为分析上下文</li>
+          <li><code>qbi_read</code><b>（Quick BI 看板读取）</b><span class="tb tb-all">全档按需</span>：按提问人本人 QBI 权限直读线上看板数据，全流程不越线</li>
+          <li><code>view_image</code><b>（内网视觉看图）</b><span class="tb tb-all">全档按需</span>：通过内网视觉模型解析用户上传的报表/界面截图</li>
+          <li><code>ip_location</code><b>（IP 归属地查询）</b><span class="tb tb-all">全档按需</span>：解析公网 IP 地域与运营商信息</li>
+          <li><code>generate_image</code><b>（配图生成）</b><span class="tb tb-all">全档按需</span>：按需生成辅助展示配图（按开关启停）</li>
+          <li><code>web_search</code><b>（公网事实检索）</b><span class="tb tb-high">高档专属</span>：补充版本公告、节假日、行业竞品等公网信息</li>
+          <li><code>draw_diagram</code><b>（高档示意图绘制）</b><span class="tb tb-high">高档专属</span>：复杂链路与机制自动绘制高清架构或流程示意图</li>
         </ul>
       </div>
 
@@ -661,11 +632,11 @@
           <span class="tc-sub">用得顺的闭环</span>
         </div>
         <ul class="t-list">
-          <li><code>feishu_doc</code><b>（一键转飞书云文档）：</b>将本轮问数分析结论直接排版同步为可分享飞书文档</li>
-          <li><code>export_file</code> / <code>session_files</code><b>（文件导出与会话文件管理）：</b>即时导出 CSV / HTML / PDF，按会话隔离读写与清理</li>
-          <li><code>subscription</code><b>（定时订阅任务管理）：</b>对话内直接查询、新建、编辑或启停定时数据推送任务</li>
-          <li><code>session_context</code><b>（多轮会话回溯）：</b>读取历史轮次上下文与前序结论，保障多轮追问连贯</li>
-          <li><code>memory_read</code> / <code>memory_write</code><b>（个人项目记忆）：</b>按人记住或忘掉个人分析习惯与口径偏好</li>
+          <li><code>feishu_doc</code><b>（一键转飞书云文档）</b><span class="tb tb-all">全档按需</span>：将本轮问数分析结论直接排版同步为可分享飞书文档</li>
+          <li><code>export_file</code> / <code>session_files</code><b>（文件导出与会话文件管理）</b><span class="tb tb-all">全档按需</span>：即时导出 CSV / HTML / PDF，按会话隔离读写与清理</li>
+          <li><code>subscription</code><b>（定时订阅任务管理）</b><span class="tb tb-all">全档按需</span>：对话内直接查询、新建、编辑或启停定时数据推送任务</li>
+          <li><code>session_context</code><b>（多轮会话回溯）</b><span class="tb tb-all">全档按需</span>：读取历史轮次上下文与前序结论，保障追问出处可核查</li>
+          <li><code>memory_read</code> / <code>memory_write</code><b>（个人项目记忆）</b><span class="tb tb-mid">中/高档</span>：按人记住或忘掉个人分析习惯与口径偏好</li>
         </ul>
       </div>
 
@@ -675,92 +646,11 @@
           <span class="tc-sub">扩得活的机制</span>
         </div>
         <ul class="t-list">
-          <li><code>search_tools</code> / <code>call_tool</code><b>（工具按需发现与调用）：</b>低频工具动态检索挂载，避免撑爆模型上下文</li>
-          <li><code>memory</code> / <code>task</code> / <code>tools</code> / <code>feishu</code> / <code>files</code><b>（5 大聚合门面）：</b>按 action 聚合分派同类高频工具，精简调用面</li>
-          <li><code>bq-knowledge</code> / <code>bq-logs</code> / <code>bq-source</code><b>（热插拔内置插件）：</b>知识库、日志调查、源码读取按配置热启停，生效无需重启</li>
-          <li><code>plugin_skill</code><b>（插件技能加载与核心保护）：</b>按需挂载插件技能，严禁任何插件覆盖宿主核心安全与业务工具</li>
+          <li><code>search_tools</code> / <code>call_tool</code><b>（按需点亮入口）</b><span class="tb tb-sys">按需机制</span>：模型看到轻量目录，需要时按需取说明并调用，省首轮 Token</li>
+          <li><code>memory</code> / <code>task</code> / <code>tools</code> / <code>feishu</code> / <code>files</code><b>（5 大聚合门面）</b><span class="tb tb-sys">原生合并</span>：按 action 聚合分派同类高频工具，精简模型调用面</li>
+          <li><code>bq-knowledge</code> / <code>bq-logs</code> / <code>bq-source</code><b>（热插拔内置插件）</b><span class="tb tb-sys">热启停</span>：知识库、日志调查、源码读取按配置热启停，生效无需重启</li>
+          <li><code>plugin_skill</code><b>（插件技能与核心保护）</b><span class="tb tb-sys">核心护栏</span>：按需挂载插件技能，严禁任何插件覆盖宿主核心安全与业务工具</li>
         </ul>
-      </div>
-    </div>
-
-    <!-- Tier Tool Lighting Matrix -->
-    <div class="tier-section">
-      <div class="ts-head">
-        <h3>低 / 中 / 高三档工具点亮策略</h3>
-        <span>三档共用极简常驻主干，按档递增解锁高阶按需工具，兼顾省 Token 与深度分析</span>
-      </div>
-
-      <div class="core-strip">
-        <div class="cs-title">三档共用常驻主干（10 个核心工具）<span class="cs-tag">开轮直接挂载 · 低/中档预取齐备时进一步精简</span></div>
-        <div class="pill-wrap">
-          <span class="tp"><code>execute_sql</code>（数仓执行）</span>
-          <span class="tp"><code>sandbox_sql</code>（DuckDB 沙箱）</span>
-          <span class="tp"><code>load_metadata</code>（表结构）</span>
-          <span class="tp"><code>recall_metrics</code>（指标口径）</span>
-          <span class="tp"><code>compile_sql</code>（口径编译）</span>
-          <span class="tp"><code>knowledge_read</code>（项目知识）</span>
-          <span class="tp"><code>resolve_time</code>（时间解析）</span>
-          <span class="tp"><code>task_output</code>（任务回执）</span>
-          <span class="tp"><code>task_cancel</code>（取消任务）</span>
-          <span class="tp"><code>conclude_brief</code>（结论交接）</span>
-        </div>
-      </div>
-
-      <div class="tier-cols">
-        <div class="tcol">
-          <div class="tcol-h">
-            <span class="tcol-badge">低档 · 直接取数</span>
-            <span class="tcol-delta">常驻主干 + 基础按需</span>
-          </div>
-          <div class="tcol-desc">面向单指标值、逐日走势、指定用户明细等简单问数，工具面最轻、响应最快。</div>
-          <ul class="tcol-list">
-            <li><code>bank</code>（SQL 真题库）</li>
-            <li><code>user_query</code>（平台元数据实时探测）</li>
-            <li><code>session_context</code>（历史轮次核对）</li>
-            <li><code>permission_link</code>（表权限申权指引）</li>
-            <li><code>export_file</code> / <code>session_files</code>（导出与会话文件）</li>
-            <li><code>feishu_doc</code> / <code>feishu_read</code>（飞书文档读写）</li>
-            <li><code>qbi_read</code>（QBI 看板）· <code>subscription</code>（订阅）</li>
-            <li><code>view_image</code>（看图）· <code>ip_location</code>（IP 归属地）</li>
-            <li><code>skill_read</code>（技能）· <code>generate_image</code>（配图）</li>
-          </ul>
-          <div class="tcol-note">默认不点亮高阶建模、个人记忆、联网检索、并发委托与架构示意图，防止简单题绕弯。</div>
-        </div>
-
-        <div class="tcol mid">
-          <div class="tcol-h">
-            <span class="tcol-badge">中档 · 加工对比</span>
-            <span class="tcol-delta">低档全部 + 6 个进阶工具</span>
-          </div>
-          <div class="tcol-desc">面向派生率、人均、同比环比、人群分组、多指标一句多问等中度分析。</div>
-          <ul class="tcol-list">
-            <li><code>memory_read</code>（读取个人项目记忆）</li>
-            <li><code>memory_write</code>（写入 / 忘掉个人记忆）</li>
-            <li><code>track_analysis</code>（多步分析过程追踪）</li>
-            <li><code>analytical_tools</code>（加载分析包方法论）</li>
-            <li><code>graph_context</code>（表与指标血缘图谱）</li>
-            <li><code>ml_analyze</code>（统计归因与时序预测建模）</li>
-          </ul>
-          <div class="tcol-note">在完整保留低档全部能力基础上，点亮血缘图谱、分析包、个人记忆与统计建模能力。</div>
-        </div>
-
-        <div class="tcol high">
-          <div class="tcol-h">
-            <span class="tcol-badge">高档 · 深度归因</span>
-            <span class="tcol-delta">中档全部 + 3 个顶配工具</span>
-          </div>
-          <div class="tcol-desc">面向异动归因排查、活动/版本效果评估、漏斗深挖与开放式经营分析。</div>
-          <ul class="tcol-list">
-            <li><code>delegate</code>（多分支并发下钻，最多 3 路并行）</li>
-            <li><code>web_search</code>（公网事实 / 行业竞品检索）</li>
-            <li><code>draw_diagram</code>（高档高清架构 / 流程示意图）</li>
-          </ul>
-          <div class="tcol-note">不裁剪预取工具，解锁全部 34 种图式与并发下钻能力，全力支撑复杂深度分析。</div>
-        </div>
-      </div>
-
-      <div class="named-foot">
-        <b>跨档「用户点名预点亮」兜底：</b>不受当前档位限制——只要用户原话触发关键词（如提到导出、飞书、订阅、看板、记忆、上一轮出处、IP、联网、预测、血缘），或上传了附件（自动预亮 <code>session_files</code> + <code>view_image</code>）、选定了分析包（自动预亮 <code>analytical_tools</code>），开轮即直接预先点亮对应工具；技能报告等专题任务直接全量点亮。
       </div>
     </div>
   </section>
