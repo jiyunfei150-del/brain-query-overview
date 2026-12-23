@@ -276,387 +276,453 @@
     .hero { padding: 26px 22px; }
     .hero h1 { font-size: 26px; }
   }
+
+  /* Full Flow (column) */
+  .flow-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; font-size: 13px; color: var(--ink-2); }
+  .who { display: inline-block; font-size: 12px; font-weight: 800; padding: 2px 9px; border-radius: 999px; white-space: nowrap; margin-right: 6px; }
+  .w-user { background: #FFFFFF; color: #334155; border: 1.2px solid #94A3B8; }
+  .w-srv { background: #E2E8F0; color: #334155; }
+  .w-small { background: #DBEAFE; color: #1D4ED8; }
+  .w-ext { background: #334155; color: #FFFFFF; }
+  .w-int { background: #2563EB; color: #FFFFFF; }
+  .fs {
+    display: grid; grid-template-columns: 44px 1fr 340px; gap: 18px; align-items: start;
+    background: #FFFFFF; border: 1.3px solid var(--border); border-radius: 16px; padding: 18px 20px;
+  }
+  .fs-n { width: 36px; height: 36px; border-radius: 10px; background: var(--brand); color: #FFFFFF; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; }
+  .fs h3 { font-size: 16.5px; font-weight: 800; margin-bottom: 4px; }
+  .fs p, .fs ul { font-size: 14.2px; color: var(--ink-2); line-height: 1.65; }
+  .fs ul { padding-left: 18px; }
+  .fs-call { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 10px 13px; font-size: 13.2px; color: var(--ink-2); line-height: 1.9; }
+  .fs-call b.k { display: block; font-size: 11.5px; color: var(--brand); letter-spacing: 0.3px; line-height: 1.6; }
+  .fs-call code { font-family: ui-monospace, Consolas, monospace; font-size: 12.2px; font-weight: 700; color: var(--brand-deep); background: var(--brand-soft); padding: 1px 5px; border-radius: 4px; }
+  .fa { text-align: center; color: #64748B; font-size: 13px; font-weight: 700; padding: 7px 0; line-height: 1.4; }
+  .fa::before { content: "\25BC"; display: block; color: var(--brand); font-size: 12px; }
+  .floop { border: 2px dashed #93C5FD; border-radius: 20px; padding: 14px; background: #F0F7FF; }
+  .floop-t { font-size: 13.5px; font-weight: 800; color: var(--brand-deep); margin: 0 4px 10px; }
+  .fjump { border: 1.3px dashed #2563EB; background: #FFFFFF; border-radius: 12px; padding: 10px 16px; margin-top: 10px; font-size: 13.8px; color: var(--brand-deep); }
+  @media (max-width: 960px) { .fs { grid-template-columns: 44px 1fr; } .fs-call { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-inner">
-    <a class="brand" href="#"><span class="brand-dot"></span>智能问数引擎 · 架构与工作流</a>
+    <a class="brand" href="#"><span class="brand-dot"></span>智能问数 brain-query · 系统说明</a>
     <nav class="nav">
       <a href="#arch">整体架构图</a>
-      <a href="#nodes">节点说明</a>
-      <a href="#workflow">整体工作流</a>
-      <a href="#tools">核心工具体系</a>
+      <a href="#nodes">各部分说明</a>
+      <a href="#workflow">五步概览</a>
+      <a href="#tools">用到的工具</a>
+      <a href="#flow">提问全流程</a>
     </nav>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- Hero -->
   <div class="hero">
     <div class="hero-top">
-      <span class="hero-kicker">brain-query · 整体架构说明</span>
-      <span class="hero-meta">四层架构 · 数据安全红线 · 标准化工具底座</span>
+      <span class="hero-kicker">brain-query · 系统说明</span>
+      <span class="hero-meta">系统分层 · 数据安全边界 · 提问全流程</span>
     </div>
-    <h1>智能问数引擎：整体架构与工作流</h1>
-    <p class="hero-lead">一句话概括：这是一套<b>「前端多入口问数、中间快慢分流与多引擎编排、红线隔离内网真数、底层持续自动进化」</b>的企业级智能问数平台，让业务同学用自然语言拿到口径准确、图表清晰的数据结论。</p>
+    <h1>智能问数：用大白话提问，直接拿到数据结论</h1>
+    <p class="hero-lead">一句话介绍：这是一个公司内部的<b>数据问答助手</b>。业务同学像聊天一样提问，系统<b>自己找到对应的指标和数据表、查出数据，再用图表和文字把结论讲清楚</b>。查数用的是提问人自己的权限，最后看完整结果、写结论的是公司内网模型。</p>
     <div class="summary-strip">
       <div class="sum-item">
-        <div class="sum-k">01 · 又快又省</div>
-        <div class="sum-v">JEV 分档 + 快车道</div>
-        <div class="sum-d">简单高频题走快车道秒级直出；其余按难易自动分三档配模型与提示词，拒绝高成本空转。</div>
+        <div class="sum-k">01 · 快而省</div>
+        <div class="sum-v">按问题难度分开处理</div>
+        <div class="sum-d">先判断问题是简单、一般还是复杂，简单题用轻量模型快速回答，复杂题才用更强的模型。</div>
       </div>
       <div class="sum-item">
-        <div class="sum-k">02 · 准且安全</div>
-        <div class="sum-v">数据安全红线硬隔离</div>
-        <div class="sum-d">外部模型只看元数据与写 SQL；7 道安全护栏把关，全量真实数据严格留内网并由内网模型出稿。</div>
+        <div class="sum-k">02 · 准而安全</div>
+        <div class="sum-v">按统一指标定义查数</div>
+        <div class="sum-d">指标怎么算以平台登记的定义为准；SQL 执行前要过 7 项安全检查；大批量明细不交给外部模型。</div>
       </div>
       <div class="sum-item">
-        <div class="sum-k">03 · 稳且进化</div>
-        <div class="sum-v">四引擎容灾 + 旁路闭环</div>
-        <div class="sum-d">主力 cc 兼容 codex / react / agy 随时切流；日志旁路自动质检，优质结果反哺真题库越用越准。</div>
+        <div class="sum-k">03 · 稳而可查</div>
+        <div class="sum-v">有备用引擎，有运行记录</div>
+        <div class="sum-d">主力引擎之外保留备用引擎可切换；每一次问答都有记录，后台自动抽查回答质量。</div>
       </div>
     </div>
   </div>
 
-  <!-- Section 1: Architecture Diagram -->
   <section id="arch">
     <div class="sec-head">
-      <div class="sec-eyebrow">PART 01 · ARCHITECTURE</div>
+      <div class="sec-eyebrow">第一部分</div>
       <div class="sec-row">
-        <h2>一、系统整体架构图</h2>
-        <span class="sec-sub">图中 01–14 号节点与下方说明严格一一对应</span>
+        <h2>一、整体架构图</h2>
+        <span class="sec-sub">图中 01–14 号与下方说明一一对应</span>
       </div>
     </div>
-
     <div class="fig-card">
-      <img src="img/arch.png" alt="智能问数引擎 brain-query 整体架构图" onclick="openLightbox(this.src)">
+      <img src="img/arch.png?v=2" alt="智能问数 brain-query 整体架构图" onclick="openLightbox(this.src)">
       <div class="fig-cap">
-        <span>图 1：智能问数引擎四层架构与模型数据安全边界</span>
-        <button class="zoom-btn" onclick="openLightbox(this.closest('.fig-card').querySelector('img').src)">全屏高清放大</button>
+        <span>图 1：四层结构，以及外部模型和内网模型各自负责什么</span>
+        <button class="zoom-btn" onclick="openLightbox(this.closest('.fig-card').querySelector('img').src)">全屏放大</button>
       </div>
     </div>
-
     <div class="read-guide">
-      <div class="rg-item"><div class="rg-n">1</div><div><b>从上往下看「四层」</b><span>业务接入 → 智能调度 → 核心引擎 → 知识与数据底座，职责层层递进。</span></div></div>
-      <div class="rg-item"><div class="rg-n">2</div><div><b>看中间与右侧「红线」</b><span>红线左侧/上方只碰元数据，红线右侧/下方才碰公司全量真实业务数据。</span></div></div>
-      <div class="rg-item"><div class="rg-n">3</div><div><b>看最底一层「自进化」</b><span>每日凌晨自动同步知识与血缘，旁路自动质检把好答案沉淀成真题。</span></div></div>
+      <div class="rg-item"><div class="rg-n">1</div><div><b>从上往下分四层</b><span>从哪里提问 → 怎么判断和分流 → 怎么查数出结论 → 靠哪些知识和数据。</span></div></div>
+      <div class="rg-item"><div class="rg-n">2</div><div><b>中间的红色虚线</b><span>左边由外部大模型想办法、写 SQL；右边在公司内网查数、写结论。</span></div></div>
+      <div class="rg-item"><div class="rg-n">3</div><div><b>最下面一层是底子</b><span>指标定义和表信息每天自动更新，问答过程留有记录可以复查。</span></div></div>
     </div>
   </section>
 
-  <!-- Section 2: Node-by-Node Explanation -->
   <section id="nodes">
     <div class="sec-head">
-      <div class="sec-eyebrow">PART 02 · NODES EXPLAINED</div>
+      <div class="sec-eyebrow">第二部分</div>
       <div class="sec-row">
-        <h2>二、架构图各节点说明</h2>
-        <span class="sec-sub">按层整理：左列看节点、中列看职责、右列看核心价值</span>
+        <h2>二、架构图各部分说明</h2>
+        <span class="sec-sub">左边是名称，中间是做什么，右边是带来的好处</span>
       </div>
     </div>
 
-    <!-- Layer 1 -->
     <div class="layer-block">
       <div class="lb-head">
-        <div class="lb-title"><span class="lb-pill">第一层</span><h3>业务接入层（01–03）</h3></div>
-        <span class="lb-oneliner">一句话：解决「从哪问」，覆盖日常对话、办公群聊、定时推送与对外开放。</span>
+        <div class="lb-title"><span class="lb-pill">第一层</span><h3>提问入口（01–03）</h3></div>
+        <span class="lb-oneliner">用户可以从哪里提问</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num b">01</span><span class="nr-title">对话与专题问数</span></div>
-          <div class="nr-what">BOKE 主问数入口：支持自然语言查数、多轮追问、上传图片/表格附件；支持按专题框架（Skill）输出完整报告，以及多项目并行查数汇总。</div>
-          <div class="nr-val"><b>核心价值</b>把排期取数变成对话即得的自助分析。</div>
+          <div class="nr-name"><span class="nr-num b">01</span><span class="nr-title">网页对话问数</span></div>
+          <div class="nr-what">主要入口（BOKE 平台）。可以直接打字提问、接着追问、上传图片或表格；也可以按固定的分析模板（技能）生成完整报告，或几个项目一起查了汇总。</div>
+          <div class="nr-val"><b>好处</b>以前要排队找人取数，现在自己问就能拿到。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">02</span><span class="nr-title">飞书与定时订阅</span></div>
-          <div class="nr-what">在飞书群聊/私信直接 @ 机器人问数，支持定时订阅自动推送日报/周报；对话结果一键转飞书云文档，或导出 CSV / HTML / PDF。</div>
-          <div class="nr-val"><b>核心价值</b>融入高频办公流，数据结论直达群聊与文档。</div>
+          <div class="nr-name"><span class="nr-num">02</span><span class="nr-title">飞书问数与定时推送</span></div>
+          <div class="nr-what">在飞书群里或私聊 @ 机器人就能问；日报、周报可以设定时间自动推送；结果可以转成飞书文档，或导出 CSV / HTML / PDF。</div>
+          <div class="nr-val"><b>好处</b>不用换工具，结论直接发到群里和文档里。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">03</span><span class="nr-title">开放与独立服务</span></div>
-          <div class="nr-what">通过标准 MCP 协议把问数能力开放给外部 IDE 和 Agent；将「SQL 智能助手」与「独立知识问答」拆成独立服务进程，复用知识但物理隔离。</div>
-          <div class="nr-val"><b>核心价值</b>一套能力多处复用，独立场景互不拖累。</div>
+          <div class="nr-name"><span class="nr-num">03</span><span class="nr-title">对外接口与独立服务</span></div>
+          <div class="nr-what">其他开发工具和智能体可以通过标准接口（MCP）调用问数能力；「SQL 智能助手」和「知识问答」单独部署，共用同一套知识。</div>
+          <div class="nr-val"><b>好处</b>一套能力多处用，一个出问题不影响另一个。</div>
         </div>
       </div>
     </div>
 
-    <!-- Layer 2 -->
     <div class="layer-block blue-head">
       <div class="lb-head">
-        <div class="lb-title"><span class="lb-pill">第二层</span><h3>智能调度层（04–06）</h3></div>
-        <span class="lb-oneliner">一句话：解决「慢和贵」，问题进来先判难易，简单题走快车道、复杂题再精算。</span>
+        <div class="lb-title"><span class="lb-pill">第二层</span><h3>判断与分流（04–06）</h3></div>
+        <span class="lb-oneliner">先看问题有多难，再决定用多大力气回答</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">04</span><span class="nr-title">JEV 智能决策与重排</span></div>
-          <div class="nr-what">轻量级统一决策模块，毫秒级判断问题难易度、识别追问意图（换时间/换维度/换指标/新问题），并对召回的指标、表和文档精准重排。</div>
-          <div class="nr-val"><b>核心价值</b>先把最准的口径和表筛出来，大幅减少选错表。</div>
+          <div class="nr-name"><span class="nr-num">04</span><span class="nr-title">难度判断与资料排序</span></div>
+          <div class="nr-what">用一个很小的判断模型（JEV）快速回答几个问题：这题有多难；如果是追问，改的是时间、维度还是指标；找到的指标和表里哪些最相关。</div>
+          <div class="nr-val"><b>好处</b>先把最可能用到的指标和表排在前面，少选错表。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">05</span><span class="nr-title">自动分档与分档提示词</span></div>
-          <div class="nr-what">按题意自动分成<b>低 / 中 / 高三档</b>：低档自动换轻量模型 + 精简提示词；高档才解锁顶级模型、34 种全量图式与多路并发下钻。</div>
-          <div class="nr-val"><b>核心价值</b>不“杀鸡用牛刀”，简单题显著提速且省成本。</div>
+          <div class="nr-name"><span class="nr-num">05</span><span class="nr-title">分三档处理</span></div>
+          <div class="nr-what"><b>低档</b>：直接取数；<b>中档</b>：取数后要算比率、做对比；<b>高档</b>：要分析原因、给建议。档位越高，模型越强、能用的分析手段越多。用户也可以自己指定。</div>
+          <div class="nr-val"><b>好处</b>简单问题回答得更快、花得更少。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num b">06</span><span class="nr-title">快车道直通</span></div>
-          <div class="nr-what">命中「追问改时间窗 / 历史真题复用 / 单指标精确命中」三类场景时，直接跳过多轮思考循环，改写或编译 SQL 直奔内网执行。</div>
-          <div class="nr-val"><b>核心价值</b>高频查数秒级出结果，体验接近固定报表。</div>
+          <div class="nr-name"><span class="nr-num b">06</span><span class="nr-title">快速通道</span></div>
+          <div class="nr-what">两种常见情况不走完整的分析过程：追问时只换了时间范围；只问一个已登记指标的数值。系统直接生成 SQL 去查。</div>
+          <div class="nr-val"><b>好处</b>常见的简单查数很快出结果。</div>
         </div>
       </div>
     </div>
 
-    <!-- Layer 3 -->
     <div class="layer-block blue-head">
       <div class="lb-head">
-        <div class="lb-title"><span class="lb-pill">第三层</span><h3>核心问数引擎（07–10）</h3></div>
-        <span class="lb-oneliner">一句话：解决「查得准、画得好、数据安全」，用安全红线把编排和执行彻底拆开。</span>
+        <div class="lb-title"><span class="lb-pill">第三层</span><h3>查数与出结论（07–10）</h3></div>
+        <span class="lb-oneliner">想办法的和看完整数据的分开</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">07</span><span class="nr-title">多引擎自主编排</span></div>
-          <div class="nr-what">四引擎可插拔架构：<b>cc（Claude Code）</b>为主力，具备预热连接池和原生 <b>3 路并发下钻</b>；兼容 <b>codex</b> 容灾切流、<b>react</b> 轻量兜底、<b>agy</b> 沙箱试用。</div>
-          <div class="nr-val"><b>核心价值</b>复杂归因深度够强，且不锁死单一模型厂商。</div>
+          <div class="nr-name"><span class="nr-num">07</span><span class="nr-title">问数引擎</span></div>
+          <div class="nr-what">负责安排“先查什么、再查什么”。主力是 <b>CC（Claude Code）</b>，可以提前备好连接、把复杂问题拆成最多 3 路同时查；另有 codex、react 作备用，agy 在试用。</div>
+          <div class="nr-val"><b>好处</b>复杂问题能一步步查深，也不依赖某一家模型。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">08</span><span class="nr-title">统一工具与沙箱计算</span></div>
-          <div class="nr-what">四引擎共用一套标准化工具：查权威口径与表血缘、编译执行 SQL；多步加工自动下沉同轮私有 <b>DuckDB 沙箱</b>，支持统计归因与建模预测。</div>
-          <div class="nr-val"><b>核心价值</b>复杂同比/留存/预测用代码算，杜绝模型心算出错。</div>
+          <div class="nr-name"><span class="nr-num">08</span><span class="nr-title">查数工具与计算区</span></div>
+          <div class="nr-what">几个引擎共用同一套工具：查指标定义、查表结构、写并执行 SQL。查回来的数据放进本次问答专用的临时计算区（DuckDB），同比、环比、归因都在里面用代码算。</div>
+          <div class="nr-val"><b>好处</b>数字是算出来的，不是模型心算的。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num b">09</span><span class="nr-title">SQL 安全防线与内网执行</span></div>
-          <div class="nr-what">执行前必过 <b>7 道安全护栏</b>（只读禁写、方言清洗、防幻觉、口径与分/元单位、用户表权限、业务日粒度、防爆扫），按<b>提问人本人凭据</b>直查数仓，支持百万行分页。</div>
-          <div class="nr-val"><b>核心价值</b>不越权、不写库、不拖垮数仓，口径与单位有兜底。</div>
+          <div class="nr-name"><span class="nr-num b">09</span><span class="nr-title">SQL 安全检查与查数</span></div>
+          <div class="nr-what">执行前检查 7 项：只能查不能改、语法适配数仓、拦住不存在的表和字段、核对指标口径和金额单位、核对本人表权限、业务日期正确、拦住超大范围扫描。通过后用<b>提问人自己的账号</b>查数仓。</div>
+          <div class="nr-val"><b>好处</b>不越权、不改数据、不拖垮数仓。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num d">10</span><span class="nr-title">内网结论生成与图表渲染</span></div>
-          <div class="nr-what">全量真实数据留在内网，由<b>内网结论模型池</b>（GLM / DeepSeek / Qwen）读数出稿并过事实护栏；代码确定性绘制 <b>34 种图表</b>、表格与流程图流式上屏。</div>
-          <div class="nr-val"><b>核心价值</b>真数零出境，图表由代码确定性绘制，美观不出错。</div>
+          <div class="nr-name"><span class="nr-num d">10</span><span class="nr-title">内网写结论与出图</span></div>
+          <div class="nr-what">由<b>内网模型</b>读完整查询结果、写结论；图表和表格由程序按真实数据画出来（30 多种样式），边生成边显示。</div>
+          <div class="nr-val"><b>好处</b>完整结果留在内网，图上的数和查出来的数一致。</div>
         </div>
       </div>
     </div>
 
-    <!-- Layer 4 -->
     <div class="layer-block">
       <div class="lb-head">
-        <div class="lb-title"><span class="lb-pill">第四层</span><h3>知识与数据底座（11–14）</h3></div>
-        <span class="lb-oneliner">一句话：解决「稳得住、越用越准」，把知识同步、数据存储和质量复核做成闭环。</span>
+        <div class="lb-title"><span class="lb-pill">第四层</span><h3>知识和数据（11–14）</h3></div>
+        <span class="lb-oneliner">回答得准不准，靠这一层</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">11</span><span class="nr-title">知识库与自动同步</span></div>
-          <div class="nr-what">严格执行「指标权威口径 &gt; 表元数据 &gt; 字段注释」三阶规则，配主备双向量检索与血缘图谱；每日凌晨自动发现新项目并刷新指标、表与维度。</div>
-          <div class="nr-val"><b>核心价值</b>权威口径自动保持最新，减少人工维护负担。</div>
+          <div class="nr-name"><span class="nr-num">11</span><span class="nr-title">指标与知识库</span></div>
+          <div class="nr-what">指标定义以平台登记为最高标准，其次是表说明、字段注释；记录指标和表之间的来源关系；每天凌晨自动更新项目、指标和表信息。</div>
+          <div class="nr-val"><b>好处</b>定义保持最新，少靠人工维护。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">12</span><span class="nr-title">统一数据存储（MySQL 8.4）</span></div>
-          <div class="nr-what">全面收口升级至 <b>MySQL 8.4</b>，统一承载多轮会话、个人记忆与遗忘水位、项目文档、技能目录、审阅库、推荐池与跨实例任务锁。</div>
-          <div class="nr-val"><b>核心价值</b>支持多实例高可用与并发安全，彻底告别本地文件锁。</div>
+          <div class="nr-name"><span class="nr-num">12</span><span class="nr-title">数据存储（MySQL）</span></div>
+          <div class="nr-what">保存对话记录、个人记忆、项目文档、分析模板等系统自身的数据。</div>
+          <div class="nr-val"><b>好处</b>可以多台服务同时运行，记录不丢。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">13</span><span class="nr-title">数仓与业务数据源</span></div>
-          <div class="nr-what">直连生产 <b>StarRocks 分析数仓</b>、统一查询平台元数据与权限体系，以及 <b>Quick BI 看板</b>，保证问数结果与公司报表同源同口径。</div>
-          <div class="nr-val"><b>核心价值</b>不建数据孤岛，问出来和报表看到的一模一样。</div>
+          <div class="nr-name"><span class="nr-num">13</span><span class="nr-title">数仓与报表</span></div>
+          <div class="nr-what">业务数据来自 <b>StarRocks 数仓</b>；权限沿用统一查询平台；也可以读取 <b>Quick BI 看板</b>。</div>
+          <div class="nr-val"><b>好处</b>和公司报表用同一份数据。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num b">14</span><span class="nr-title">可观测与自动复核</span></div>
-          <div class="nr-what">全链路统一事件日志与五维 Token 计量；后台旁路侧车自动逐轮质检并输出每日简报；脱敏日志辅助定位坏例，优质轮次自动沉淀进真题库。</div>
-          <div class="nr-val"><b>核心价值</b>效果和成本每天看得见，好结果沉淀下来反哺快车道。</div>
+          <div class="nr-name"><span class="nr-num b">14</span><span class="nr-title">运行记录与质量抽查</span></div>
+          <div class="nr-what">每一步做了什么、花了多少模型用量都有记录；后台自动抽查问答质量、每天出简报；出错的案例能追查到原因。</div>
+          <div class="nr-val"><b>好处</b>效果和成本看得见，问题能定位。</div>
         </div>
       </div>
     </div>
 
-    <!-- Security Red Line -->
     <div class="layer-block red-block">
       <div class="lb-head">
-        <div class="lb-title"><span class="lb-pill">安全红线</span><h3>右侧贯穿：模型与数据安全边界</h3></div>
-        <span class="lb-oneliner">一句话：借外部最强模型的脑子写 SQL，用内网模型和数仓守住公司真数。</span>
+        <div class="lb-title"><span class="lb-pill">数据安全</span><h3>外部模型和内网模型的分工</h3></div>
+        <span class="lb-oneliner">外部模型负责想办法，内网模型负责看完整数据</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">红线上方</span><span class="nr-title">外部强推理模型</span></div>
-          <div class="nr-what">仅接触表结构、指标口径与脱敏统计，负责思考分析路径与编写 SQL，<b>全程不可见用户凭据与业务明细</b>。</div>
-          <div class="nr-val"><b>安全保证</b>只出思路与 SQL，绝不碰明细真数。</div>
+          <div class="nr-name"><span class="nr-num">左侧</span><span class="nr-title">外部大模型</span></div>
+          <div class="nr-what">理解问题、决定查什么、写 SQL。能看到：问题、表结构、指标定义、<b>查询结果的少量内容</b>（15 行以内的结果整份可见，更多行的只给首尾共 3 行加各列统计）。<b>看不到</b>登录身份信息和大批量明细。</div>
+          <div class="nr-val"><b>安全做法</b>需要看明细时，转给内网模型读，只把归纳结果交回。</div>
         </div>
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num r">红线下方</span><span class="nr-title">内网安全域与结论池</span></div>
-          <div class="nr-what">SQL 过安全网后在内网查数，全量真数留存内网由<b>内网模型池</b>出终稿；并支持<b>「一键强制纯内网」</b>应急开关，极端场景全链路切回内网。</div>
-          <div class="nr-val"><b>安全保证</b>架构级硬隔离，真正做到业务数据零出境。</div>
+          <div class="nr-name"><span class="nr-num r">右侧</span><span class="nr-title">公司内网</span></div>
+          <div class="nr-what">SQL 通过安全检查后在内网执行，完整查询结果保存在内网，由内网模型读全量数据写出最终结论。</div>
+          <div class="nr-val"><b>安全做法</b>大批量业务明细不发给外部模型。</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Workflow -->
   <section id="workflow">
     <div class="sec-head">
-      <div class="sec-eyebrow">PART 03 · WORKFLOW</div>
+      <div class="sec-eyebrow">第三部分</div>
       <div class="sec-row">
-        <h2>三、整体工作流：一次提问如何变成答案</h2>
-        <span class="sec-sub">5 步走完完整闭环，前 3 步在元数据区，后 2 步在内网安全区</span>
+        <h2>三、五步概览：一个问题怎么变成答案</h2>
+        <span class="sec-sub">汇报时可以按这五步讲；每一步的细节见文末流程图</span>
       </div>
     </div>
-
-    <div class="fig-card">
-      <img src="img/workflow.png" alt="智能问数引擎整体 5 步工作流" onclick="openLightbox(this.src)">
-      <div class="fig-cap">
-        <span>图 2：一次提问的端到端 5 步工作流（含快车道短路、数据安全红线与进化闭环）</span>
-        <button class="zoom-btn" onclick="openLightbox(this.closest('.fig-card').querySelector('img').src)">全屏高清放大</button>
-      </div>
-    </div>
-
     <div class="wf-grid">
       <div class="wfc">
-        <div class="wfc-top"><span class="wfc-num">01</span><span class="wfc-zone">入口鉴权</span></div>
-        <h3>提问接入与鉴权</h3>
-        <p>校验提问人身份与项目权限，冻结北京时间统一口径，加载多轮历史与个人记忆。</p>
+        <div class="wfc-top"><span class="wfc-num">01</span><span class="wfc-zone">进门</span></div>
+        <h3>接收问题，核对身份</h3>
+        <p>确认是谁、问哪个项目，读出之前聊过什么、记过什么偏好。</p>
       </div>
       <div class="wfc">
-        <div class="wfc-top"><span class="wfc-num">02</span><span class="wfc-zone">快慢分流</span></div>
-        <h3>JEV 决策与分档</h3>
-        <p>自动判低/中/高三档并重排知识。<b>命中快车道直接跳过第 3 步</b>，直奔内网秒出。</p>
+        <div class="wfc-top"><span class="wfc-num">02</span><span class="wfc-zone">分流</span></div>
+        <h3>判断难度</h3>
+        <p>分成低、中、高三档。特别简单的走快速通道，跳过第 3 步。</p>
       </div>
       <div class="wfc">
-        <div class="wfc-top"><span class="wfc-num">03</span><span class="wfc-zone">仅元数据</span></div>
-        <h3>自主编排与写 SQL</h3>
-        <p>按档配提示词与引擎，查权威口径写 SQL；复杂归因自动拆 <b>3 路并发下钻</b>。</p>
+        <div class="wfc-top"><span class="wfc-num">03</span><span class="wfc-zone">外部模型</span></div>
+        <h3>找指标，写 SQL</h3>
+        <p>模型查指标定义和表结构，写出查询语句；复杂问题分几路同时查。</p>
       </div>
       <div class="wfc deep">
-        <div class="wfc-top"><span class="wfc-num">04</span><span class="wfc-zone">内网安全区</span></div>
-        <h3>过安全网与查数</h3>
-        <p>跨过红线连过 <b>7 道安全护栏</b>，按个人凭据直查数仓或 DuckDB 沙箱，真数留内网。</p>
+        <div class="wfc-top"><span class="wfc-num">04</span><span class="wfc-zone">公司内网</span></div>
+        <h3>安全检查，查数</h3>
+        <p>过 <b>7 项安全检查</b>，用提问人自己的账号查数仓。不够就回到第 3 步再查。</p>
       </div>
       <div class="wfc deep">
-        <div class="wfc-top"><span class="wfc-num">05</span><span class="wfc-zone">内网出稿</span></div>
-        <h3>内网出稿与沉淀</h3>
-        <p><b>内网模型池</b>读全量真数写结论，代码确定性画图上屏；旁路质检反哺真题库。</p>
+        <div class="wfc-top"><span class="wfc-num">05</span><span class="wfc-zone">公司内网</span></div>
+        <h3>写结论，画图</h3>
+        <p><b>内网模型</b>读完整结果写结论，程序画图，保存记录方便追问。</p>
       </div>
     </div>
-
-    <!-- Section 4: Core Tools System -->
   </section>
 
   <section id="tools">
     <div class="sec-head">
-      <div class="sec-eyebrow">PART 04 · CORE TOOLS</div>
+      <div class="sec-eyebrow">第四部分</div>
       <div class="sec-row">
-        <h2>四、核心能力底座：标准化工具体系（Tools）</h2>
-        <span class="sec-sub">四引擎共用同一份工具注册表，决定问数引擎“能查多准、算多深、做多稳”</span>
+        <h2>四、问数主流程用到的工具</h2>
+        <span class="sec-sub">工具就是模型能调用的“动作”，这里只列回答问题时主要用到的</span>
       </div>
     </div>
-
     <div class="tools-intro">
-      <p>大模型本身只负责推理与规划，<b>真正落地干活靠的是我们沉淀的标准化 Tools 体系</b>：四引擎共用唯一实现与参数契约，新增一项工具全引擎同时具备；所有取数工具通过本地白名单隔离通道按用户凭据执行，模型全程不可见凭据。</p>
+      <p>模型本身只会思考和写字，<b>查资料、查数、计算都要靠工具完成</b>。常用的每次都带上，其余的模型用到时再取，这样每次发给模型的内容更少。查数类工具一律按提问人本人的权限执行，模型拿不到登录信息。</p>
       <div class="tools-stat">
-        <span class="t-pill">36 原子工具</span>
-        <span class="t-pill">5 聚合门面</span>
-        <span class="t-pill">热插拔内置插件</span>
+        <span class="t-pill">10 个常驻</span>
+        <span class="t-pill">其余用到再取</span>
       </div>
     </div>
-
     <div class="tier-legend">
       <div class="tl-items">
-        <span class="tl-item"><span class="tb tb-core">三档常驻</span>低/中/高开轮直接挂载（10 个主干）</span>
-        <span class="tl-item"><span class="tb tb-all">全档按需</span>低/中/高按需点亮</span>
-        <span class="tl-item"><span class="tb tb-mid">中/高档</span>中档起解锁</span>
-        <span class="tl-item"><span class="tb tb-high">高档专属</span>高档解锁</span>
+        <span class="tl-item"><span class="tb tb-core">常驻</span>低/中/高每次都带</span>
+        <span class="tl-item"><span class="tb tb-all">按需</span>三档都可以取用</span>
+        <span class="tl-item"><span class="tb tb-mid">中/高档</span>中档起可以取用</span>
       </div>
-      <span class="tl-tip"><b>兜底：</b>用户原话点名、上传附件或选分析包时跨档自动预先点亮</span>
+      <span class="tl-tip">用户原话里点到某个能力时，对应工具会提前带上</span>
     </div>
 
     <div class="tools-grid">
       <div class="t-card hi">
         <div class="tc-head">
-          <div class="tc-title"><span class="tc-num">01</span>口径、表结构与知识检索</div>
-          <span class="tc-sub">查得准的基础</span>
+          <div class="tc-title"><span class="tc-num">01</span>找指标、找数据表</div>
+          <span class="tc-sub">流程图第 6 步</span>
         </div>
         <ul class="t-list">
-          <li><code>recall_metrics</code><b>（指标口径召回）</b><span class="tb tb-core">三档常驻</span>：检索权威指标定义、计算公式与业务说明</li>
-          <li><code>load_metadata</code><b>（表结构与维度枚举）</b><span class="tb tb-core">三档常驻</span>：语义定位目标表，加载字段元数据与枚举值</li>
-          <li><code>knowledge_read</code><b>（项目知识读取）</b><span class="tb tb-core">三档常驻</span>：检索项目文档、业务黑话与口径补充说明</li>
-          <li><code>resolve_time</code><b>（时间口径解析）</b><span class="tb tb-core">三档常驻</span>：基于冻结北京时间统一解析“昨日 / 上周 / 同比窗”</li>
-          <li><code>graph_context</code><b>（血缘与关系图谱）</b><span class="tb tb-mid">中/高档</span>：查询表与指标间的血缘关联和推荐路径</li>
-          <li><code>analytical_tools</code><b>（分析包方法论）</b><span class="tb tb-mid">中/高档</span>：按需加载专题分析框架与拆解套路</li>
-          <li><code>bank</code><b>（SQL 真题库）</b><span class="tb tb-all">全档按需</span>：检索、引用或直跑已验证的历史优质真题</li>
-          <li><code>skill_read</code><b>（业务技能读取）</b><span class="tb tb-all">全档按需</span>：加载专题 Skill 规范与报告模板</li>
+          <li><code>recall_metrics</code><b>（查指标定义）</b><span class="tb tb-core">常驻</span>：指标叫什么、怎么算</li>
+          <li><code>load_metadata</code><b>（查表结构）</b><span class="tb tb-core">常驻</span>：数据在哪张表、有哪些字段和取值</li>
+          <li><code>knowledge_read</code><b>（读项目知识）</b><span class="tb tb-core">常驻</span>：业务术语和补充说明</li>
+          <li><code>resolve_time</code><b>（算时间范围）</b><span class="tb tb-core">常驻</span>：把“昨天、上周”换算成具体日期</li>
         </ul>
       </div>
 
       <div class="t-card hi">
         <div class="tc-head">
-          <div class="tc-title"><span class="tc-num">02</span>取数编译、执行与安全通道</div>
-          <span class="tc-sub">跑得稳的核心</span>
+          <div class="tc-title"><span class="tc-num">02</span>写 SQL、查数、计算</div>
+          <span class="tc-sub">流程图第 7–8 步</span>
         </div>
         <ul class="t-list">
-          <li><code>compile_sql</code><b>（权威口径编译 SQL）</b><span class="tb tb-core">三档常驻</span>：登记指标优先走确定性编译，防止手工拼错口径</li>
-          <li><code>execute_sql</code><b>（数仓执行与安全过门）</b><span class="tb tb-core">三档常驻</span>：连过 7 道 SQL 安全护栏，按提问人凭据直查 StarRocks</li>
-          <li><code>task_output</code> / <code>task_cancel</code><b>（长查询任务管理）</b><span class="tb tb-core">三档常驻</span>：后台异步等待、拉取回执或主动取消耗时查询</li>
-          <li><code>user_query</code><b>（平台元数据实时探测）</b><span class="tb tb-all">全档按需</span>：按个人权限直连查询平台探测最新表字段</li>
-          <li><code>permission_link</code><b>（表权限申权指引）</b><span class="tb tb-all">全档按需</span>：遇无权表自动登记并在结论末尾附申权链接</li>
-          <li><code>detail_read</code><b>（内网明细阅读）</b><span class="tb tb-sys">外模专属</span>：确需核对敏感明细行时转交内网模型处理，严守数据红线</li>
+          <li><code>compile_sql</code><b>（按指标定义生成 SQL）</b><span class="tb tb-core">常驻</span>：已登记的指标由程序拼 SQL，避免手写出错</li>
+          <li><code>execute_sql</code><b>（执行查询）</b><span class="tb tb-core">常驻</span>：过安全检查后查数仓</li>
+          <li><code>task_output</code> / <code>task_cancel</code><b>（管理慢查询）</b><span class="tb tb-core">常驻</span>：等结果、取结果或取消</li>
+          <li><code>sandbox_sql</code><b>（二次计算）</b><span class="tb tb-core">常驻</span>：在临时计算区做对比、留存、漏斗等计算</li>
+        </ul>
+      </div>
+
+      <div class="t-card hi">
+        <div class="tc-head">
+          <div class="tc-title"><span class="tc-num">03</span>交给内网模型</div>
+          <span class="tc-sub">流程图第 8–9 步</span>
+        </div>
+        <ul class="t-list">
+          <li><code>conclude_brief</code><b>（交接写结论）</b><span class="tb tb-core">常驻</span>：把结论要点和图表建议交给内网模型</li>
+          <li><code>detail_read</code><b>（读明细）</b><span class="tb tb-all">外部模型时挂载</span>：要看明细时由内网模型读，只回归纳结果</li>
         </ul>
       </div>
 
       <div class="t-card">
         <div class="tc-head">
-          <div class="tc-title"><span class="tc-num">03</span>多步计算、归因与建模分析</div>
-          <span class="tc-sub">算得深的武器</span>
+          <div class="tc-title"><span class="tc-num">04</span>深入分析时取用</div>
+          <span class="tc-sub">流程图第 8 步</span>
         </div>
         <ul class="t-list">
-          <li><code>sandbox_sql</code><b>（同批 DuckDB 沙箱）</b><span class="tb tb-core">三档常驻</span>：多步关联、同比环比、留存漏斗用代码算准，杜绝模型心算</li>
-          <li><code>conclude_brief</code><b>（结论写作指导）</b><span class="tb tb-core">三档常驻</span>：向内网结论模型池传递结构化分析框架与表达重点</li>
-          <li><code>ml_analyze</code><b>（统计归因与时序预测）</b><span class="tb tb-mid">中/高档</span>：执行维度贡献度拆解、异常检测与趋势预测建模</li>
-          <li><code>track_analysis</code><b>（分析过程追踪）</b><span class="tb tb-mid">中/高档</span>：实时记录归因假设与验证进度，防止多步分析跑偏</li>
-          <li><code>delegate</code><b>（多分支并发委托）</b><span class="tb tb-high">高档专属</span>：复杂异动归因自动拆成最多 3 路子任务并行下钻</li>
-        </ul>
-      </div>
-
-      <div class="t-card">
-        <div class="tc-head">
-          <div class="tc-title"><span class="tc-num">04</span>多源数据、多模态与公网补充</div>
-          <span class="tc-sub">看得全的触角</span>
-        </div>
-        <ul class="t-list">
-          <li><code>feishu_read</code><b>（飞书文档只读解析）</b><span class="tb tb-all">全档按需</span>：直接读取用户发来的飞书文档与附件内容作为分析上下文</li>
-          <li><code>qbi_read</code><b>（Quick BI 看板读取）</b><span class="tb tb-all">全档按需</span>：按提问人本人 QBI 权限直读线上看板数据，全流程不越线</li>
-          <li><code>view_image</code><b>（内网视觉看图）</b><span class="tb tb-all">全档按需</span>：通过内网视觉模型解析用户上传的报表/界面截图</li>
-          <li><code>ip_location</code><b>（IP 归属地查询）</b><span class="tb tb-all">全档按需</span>：解析公网 IP 地域与运营商信息</li>
-          <li><code>generate_image</code><b>（配图生成）</b><span class="tb tb-all">全档按需</span>：按需生成辅助展示配图（按开关启停）</li>
-          <li><code>web_search</code><b>（公网事实检索）</b><span class="tb tb-high">高档专属</span>：补充版本公告、节假日、行业竞品等公网信息</li>
-          <li><code>draw_diagram</code><b>（高档示意图绘制）</b><span class="tb tb-high">高档专属</span>：复杂链路与机制自动绘制高清架构或流程示意图</li>
-        </ul>
-      </div>
-
-      <div class="t-card">
-        <div class="tc-head">
-          <div class="tc-title"><span class="tc-num">05</span>交付、定时订阅与个人记忆</div>
-          <span class="tc-sub">用得顺的闭环</span>
-        </div>
-        <ul class="t-list">
-          <li><code>feishu_doc</code><b>（一键转飞书云文档）</b><span class="tb tb-all">全档按需</span>：将本轮问数分析结论直接排版同步为可分享飞书文档</li>
-          <li><code>export_file</code> / <code>session_files</code><b>（文件导出与会话文件管理）</b><span class="tb tb-all">全档按需</span>：即时导出 CSV / HTML / PDF，按会话隔离读写与清理</li>
-          <li><code>subscription</code><b>（定时订阅任务管理）</b><span class="tb tb-all">全档按需</span>：对话内直接查询、新建、编辑或启停定时数据推送任务</li>
-          <li><code>session_context</code><b>（多轮会话回溯）</b><span class="tb tb-all">全档按需</span>：读取历史轮次上下文与前序结论，保障追问出处可核查</li>
-          <li><code>memory_read</code> / <code>memory_write</code><b>（个人项目记忆）</b><span class="tb tb-mid">中/高档</span>：按人记住或忘掉个人分析习惯与口径偏好</li>
-        </ul>
-      </div>
-
-      <div class="t-card">
-        <div class="tc-head">
-          <div class="tc-title"><span class="tc-num">06</span>动态发现、门面聚合与热插拔插件</div>
-          <span class="tc-sub">扩得活的机制</span>
-        </div>
-        <ul class="t-list">
-          <li><code>search_tools</code> / <code>call_tool</code><b>（按需点亮入口）</b><span class="tb tb-sys">按需机制</span>：模型看到轻量目录，需要时按需取说明并调用，省首轮 Token</li>
-          <li><code>memory</code> / <code>task</code> / <code>tools</code> / <code>feishu</code> / <code>files</code><b>（5 大聚合门面）</b><span class="tb tb-sys">原生合并</span>：按 action 聚合分派同类高频工具，精简模型调用面</li>
-          <li><code>bq-knowledge</code> / <code>bq-logs</code> / <code>bq-source</code><b>（热插拔内置插件）</b><span class="tb tb-sys">热启停</span>：知识库、日志调查、源码读取按配置热启停，生效无需重启</li>
-          <li><code>plugin_skill</code><b>（插件技能与核心保护）</b><span class="tb tb-sys">核心护栏</span>：按需挂载插件技能，严禁任何插件覆盖宿主核心安全与业务工具</li>
+          <li><code>session_context</code><b>（翻看前面几轮）</b><span class="tb tb-all">按需</span>：追问时核对上次的结论和 SQL</li>
+          <li><code>user_query</code><b>（实时查表信息）</b><span class="tb tb-all">按需</span>：按本人权限看最新的表和字段</li>
+          <li><code>graph_context</code><b>（查来源关系）</b><span class="tb tb-mid">中/高档</span>：指标和表之间是怎么来的</li>
+          <li><code>analytical_tools</code><b>（分析方法模板）</b><span class="tb tb-mid">中/高档</span>：常见专题的分析步骤</li>
+          <li><code>ml_analyze</code><b>（归因与预测）</b><span class="tb tb-mid">中/高档</span>：找波动主要来自哪里、发现异常、预测趋势</li>
+          <li><code>memory_read</code> / <code>memory_write</code><b>（个人记忆）</b><span class="tb tb-mid">中/高档</span>：记住个人的分析习惯和指标偏好</li>
         </ul>
       </div>
     </div>
   </section>
 
+  <section id="flow">
+    <div class="sec-head">
+      <div class="sec-eyebrow">第五部分</div>
+      <div class="sec-row">
+        <h2>五、提问全流程：从进入平台到拿到结论</h2>
+        <span class="sec-sub">每一步做什么、调用了谁</span>
+      </div>
+    </div>
+    <div class="flow-legend">
+      <span><span class="who w-user">用户</span>页面操作</span>
+      <span><span class="who w-srv">程序</span>服务端代码，不调大模型</span>
+      <span><span class="who w-small">小模型</span>只做判断</span>
+      <span><span class="who w-ext">外部模型</span>想办法、写 SQL</span>
+      <span><span class="who w-int">内网模型</span>看完整数据、写结论</span>
+    </div>
+
+    <div class="fs">
+      <div class="fs-n">1</div>
+      <div><h3>进入平台，提出问题</h3><p>选好项目，打字提问。可以上传附件，也可以指定快速/深度模式或分析模板。</p></div>
+      <div class="fs-call"><b class="k">调用</b><span class="who w-user">用户</span>BOKE 页面 → 问数接口 <code>/ask/stream</code></div>
+    </div>
+    <div class="fa">问题和登录信息传给后端</div>
+
+    <div class="fs">
+      <div class="fs-n">2</div>
+      <div><h3>核对身份和项目</h3><p>检查登录信息是否齐全、项目和项目编号是否对得上；同时提问的人太多时先排队。<b>每张表有没有权限，在第 7 步查数时按本人账号核对。</b></p></div>
+      <div class="fs-call"><b class="k">调用</b><span class="who w-srv">程序</span>身份与项目校验、并发排队</div>
+    </div>
+    <div class="fa">校验通过</div>
+
+    <div class="fs">
+      <div class="fs-n">3</div>
+      <div><h3>准备背景信息</h3><p>固定本次提问的“当前时间”，读出本会话前几轮对话、个人记忆和个人知识、项目的业务规则。</p></div>
+      <div class="fs-call"><b class="k">调用</b><span class="who w-srv">程序</span>对话记录（MySQL）、个人记忆、知识库</div>
+    </div>
+    <div class="fa">下面几件事同时进行，节省等待时间</div>
+
+    <div class="fs">
+      <div class="fs-n">4</div>
+      <div><h3>判断难度，提前找资料</h3>
+        <ul>
+          <li>判断这题是低、中、高哪一档（用户自己选了档就跳过；3 秒没判出来按固定规则分）</li>
+          <li>按问题先找出相关指标</li>
+          <li>挑出可能用得上的分析模板</li>
+          <li>看能不能走快速通道</li>
+        </ul>
+      </div>
+      <div class="fs-call"><b class="k">调用</b><span class="who w-small">小模型</span>JEV：分档、挑模板<br><span class="who w-srv">程序</span>指标检索（按语义查找）</div>
+    </div>
+    <div class="fjump"><b>快速通道：</b>追问只换时间范围、或只问一个已登记指标时，不走第 5–9 步：直接生成 SQL 查数（换时间的追问由模型改写一次原 SQL），然后到第 10 步由内网模型写结论。</div>
+    <div class="fa">其余问题进入完整分析</div>
+
+    <div class="fs">
+      <div class="fs-n">5</div>
+      <div><h3>按档位启动 CC</h3><p>按档位选模型和可用工具（默认低档 GLM、中档 Claude Sonnet、高档 Claude Opus，可在管理页调整），把问题、历史、时间和找到的指标一起交给模型。</p></div>
+      <div class="fs-call"><b class="k">调用</b><span class="who w-srv">程序</span>CC 引擎（Claude Agent SDK），使用提前备好的连接</div>
+    </div>
+    <div class="fa">模型开始干活</div>
+
+    <div class="floop">
+      <div class="floop-t">分析循环（第 6–8 步）：查一次、看一次，信息不够就再查</div>
+      <div class="fs">
+        <div class="fs-n">6</div>
+        <div><h3>理解问题，找指标和表</h3><p>模型自己理解用户想问什么（没有单独的“意图识别”模块），再去确认指标怎么算、数据在哪张表。</p></div>
+        <div class="fs-call"><b class="k">调用</b><span class="who w-ext">外部模型</span><br><code>recall_metrics</code> <code>load_metadata</code> <code>knowledge_read</code> <code>resolve_time</code></div>
+      </div>
+      <div class="fa">定好查法</div>
+      <div class="fs">
+        <div class="fs-n">7</div>
+        <div><h3>写 SQL，安全检查，查数</h3><p>模型写 SQL（已登记指标由程序生成），过 7 项安全检查后，用提问人账号查数仓；慢的查询放后台等。完整结果存在服务端。</p></div>
+        <div class="fs-call"><b class="k">调用</b><span class="who w-ext">外部模型</span>写 SQL<br><span class="who w-srv">程序</span><code>compile_sql</code> <code>execute_sql</code> <code>task_output</code><br>StarRocks 数仓</div>
+      </div>
+      <div class="fa">结果样本和统计返回给模型</div>
+      <div class="fs">
+        <div class="fs-n">8</div>
+        <div><h3>看结果，决定下一步</h3><p>够回答了就收尾；不够就补查或再计算。需要看明细时交给内网模型读。高档复杂题可以分成最多 3 个子任务同时查。</p></div>
+        <div class="fs-call"><b class="k">调用</b><span class="who w-ext">外部模型</span><br><code>sandbox_sql</code> <code>ml_analyze</code> <code>graph_context</code> 等；沙箱里跑脚本<br><span class="who w-int">内网模型</span><code>detail_read</code></div>
+      </div>
+    </div>
+    <div class="fa">数据查够了</div>
+
+    <div class="fs">
+      <div class="fs-n">9</div>
+      <div><h3>交接给内网模型</h3><p>外部模型列出结论要点和图表建议，正式的结论正文不由它写。</p></div>
+      <div class="fs-call"><b class="k">调用</b><span class="who w-ext">外部模型</span><code>conclude_brief</code></div>
+    </div>
+    <div class="fa">完整查询结果 + 要点</div>
+
+    <div class="fs">
+      <div class="fs-n">10</div>
+      <div><h3>写结论，画图，边生成边显示</h3><p>内网模型读完整结果写结论；程序按真实数据画图表和表格。主模型出不了稿时换备用的内网模型。</p></div>
+      <div class="fs-call"><b class="k">调用</b><span class="who w-int">内网模型</span>默认 GLM，备用 Qwen<br><span class="who w-srv">程序</span>图表绘制</div>
+    </div>
+    <div class="fa">结论展示给用户</div>
+
+    <div class="fs">
+      <div class="fs-n">11</div>
+      <div><h3>收尾</h3><p>保存本轮对话供追问使用，给出可以接着问的问题，记录过程和用量。用户还可以导出文件或转成飞书文档。</p></div>
+      <div class="fs-call"><b class="k">调用</b><span class="who w-srv">程序</span>对话记录、运行记录、后台质量抽查</div>
+    </div>
+  </section>
+
   <footer>
-    智能问数引擎 brain-query · 架构、工作流与核心工具说明
+    智能问数 brain-query · 系统说明
   </footer>
 </main>
 
