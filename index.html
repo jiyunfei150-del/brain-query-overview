@@ -193,37 +193,40 @@
   .wfc p { font-size: 13.4px; color: var(--ink-2); line-height: 1.58; }
   .wfc p b { color: var(--ink); }
 
-  /* Talk Tracks (30s vs 2min) */
-  .talk-wrap {
-    margin-top: 32px; display: grid; grid-template-columns: 1fr 1.45fr; gap: 18px;
+  /* Core Tools Grid */
+  .tools-intro {
+    background: #FFFFFF; border: 1.3px solid var(--brand-border); border-radius: 16px;
+    padding: 18px 24px; margin-bottom: 18px; display: flex; align-items: center; justify-content: space-between;
+    gap: 16px; flex-wrap: wrap; background: linear-gradient(90deg, #F0F7FF 0%, #FFFFFF 60%);
   }
-  .talk-card {
-    background: #FFFFFF; border: 1.4px solid var(--border); border-radius: 18px;
-    padding: 26px 28px; box-shadow: var(--shadow);
+  .tools-intro p { font-size: 14.5px; color: var(--ink-2); max-width: 780px; }
+  .tools-intro p b { color: var(--brand-deep); }
+  .tools-stat { display: flex; gap: 10px; flex-wrap: wrap; }
+  .t-pill {
+    font-size: 12.5px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+    background: #FFFFFF; border: 1.2px solid var(--brand-border); color: var(--brand-deep);
   }
-  .talk-card.main {
-    background: linear-gradient(155deg, #FFFFFF 0%, #F0F7FF 100%);
-    border-color: #93C5FD;
+
+  .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .t-card {
+    background: #FFFFFF; border: 1.3px solid var(--border); border-radius: 16px;
+    padding: 20px 22px; box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+    display: flex; flex-direction: column; gap: 12px;
   }
-  .talk-tag {
-    display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 11px; border-radius: 999px;
-    background: var(--soft); color: var(--ink-2); margin-bottom: 10px;
+  .t-card.hi { border-color: var(--brand-border); background: linear-gradient(180deg, #F8FBFF 0%, #FFFFFF 35%); }
+  .tc-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #F1F5F9; }
+  .tc-title { display: flex; align-items: center; gap: 9px; font-size: 16.5px; font-weight: 800; color: var(--ink); }
+  .tc-num {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 26px; height: 24px; border-radius: 7px; background: var(--brand-soft); color: var(--brand);
+    font-size: 12px; font-weight: 800;
   }
-  .talk-card.main .talk-tag { background: var(--brand); color: #FFFFFF; }
-  .talk-card h3 { font-size: 18.5px; font-weight: 800; color: var(--ink); margin-bottom: 12px; }
-  .talk-quote {
-    font-size: 15px; color: var(--ink-2); line-height: 1.85;
-    padding-left: 16px; border-left: 3.5px solid var(--brand);
-  }
-  .talk-quote b { color: var(--ink); }
-  .talk-steps { list-style: none; display: flex; flex-direction: column; gap: 11px; }
-  .talk-steps li { font-size: 14.5px; color: var(--ink-2); line-height: 1.68; padding-left: 26px; position: relative; }
-  .talk-steps li::before {
-    content: attr(data-n); position: absolute; left: 0; top: 3px;
-    width: 19px; height: 19px; border-radius: 50%; background: var(--brand); color: #FFFFFF;
-    font-size: 11px; font-weight: 800; display: flex; align-items: center; justify-content: center;
-  }
-  .talk-steps li b { color: var(--ink); }
+  .t-card.hi .tc-num { background: var(--brand); color: #FFFFFF; }
+  .tc-sub { font-size: 12px; font-weight: 700; color: var(--muted); background: var(--soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+  .t-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .t-list li { font-size: 13.8px; color: var(--ink-2); line-height: 1.55; padding-left: 14px; position: relative; }
+  .t-list li::before { content: "•"; position: absolute; left: 0; top: 0; color: var(--brand); font-weight: 800; }
+  .t-list li b { color: var(--ink); }
 
   footer {
     margin-top: 64px; padding-top: 20px; border-top: 1px solid var(--border);
@@ -240,7 +243,7 @@
   .lb-mask img { max-width: 96vw; max-height: 94vh; border-radius: 12px; background: #FFFFFF; box-shadow: 0 20px 60px rgba(0,0,0,0.45); }
 
   @media (max-width: 960px) {
-    .summary-strip, .read-guide, .wf-grid, .talk-wrap { grid-template-columns: 1fr; }
+    .summary-strip, .read-guide, .wf-grid, .tools-grid { grid-template-columns: 1fr; }
     .nrow { grid-template-columns: 1fr; gap: 10px; }
     .hero { padding: 26px 22px; }
     .hero h1 { font-size: 26px; }
@@ -256,7 +259,7 @@
       <a href="#arch">整体架构图</a>
       <a href="#nodes">节点说明</a>
       <a href="#workflow">整体工作流</a>
-      <a href="#pitch">汇报串讲稿</a>
+      <a href="#tools">核心工具体系</a>
     </nav>
   </div>
 </header>
@@ -265,8 +268,8 @@
   <!-- Hero -->
   <div class="hero">
     <div class="hero-top">
-      <span class="hero-kicker">brain-query · 汇报简版（不含 ChatBI）</span>
-      <span class="hero-meta">外网直接可访问 · 点击大图可全屏</span>
+      <span class="hero-kicker">brain-query · 整体架构说明</span>
+      <span class="hero-meta">四层架构 · 数据安全红线 · 标准化工具底座</span>
     </div>
     <h1>智能问数引擎：整体架构与工作流</h1>
     <p class="hero-lead">一句话概括：这是一套<b>「前端多入口问数、中间快慢分流与多引擎编排、红线隔离内网真数、底层持续自动进化」</b>的企业级智能问数平台，让业务同学用自然语言拿到口径准确、图表清晰的数据结论。</p>
@@ -303,7 +306,7 @@
       <img src="img/arch.png" alt="智能问数引擎 brain-query 整体架构图" onclick="openLightbox(this.src)">
       <div class="fig-cap">
         <span>图 1：智能问数引擎四层架构与模型数据安全边界</span>
-        <button class="zoom-btn" onclick="openLightbox('img/arch.png')">全屏高清放大</button>
+        <button class="zoom-btn" onclick="openLightbox(this.closest('.fig-card').querySelector('img').src)">全屏高清放大</button>
       </div>
     </div>
 
@@ -320,7 +323,7 @@
       <div class="sec-eyebrow">PART 02 · NODES EXPLAINED</div>
       <div class="sec-row">
         <h2>二、架构图各节点说明</h2>
-        <span class="sec-sub">按层整理：左列看节点、中列看职责、右列直接给汇报要点</span>
+        <span class="sec-sub">按层整理：左列看节点、中列看职责、右列看核心价值</span>
       </div>
     </div>
 
@@ -334,17 +337,17 @@
         <div class="nrow">
           <div class="nr-name"><span class="nr-num b">01</span><span class="nr-title">对话与专题问数</span></div>
           <div class="nr-what">BOKE 主问数入口：支持自然语言查数、多轮追问、上传图片/表格附件；支持按专题框架（Skill）输出完整报告，以及多项目并行查数汇总。</div>
-          <div class="nr-val"><b>汇报要点</b>把排期取数变成对话即得的自助分析。</div>
+          <div class="nr-val"><b>核心价值</b>把排期取数变成对话即得的自助分析。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">02</span><span class="nr-title">飞书与定时订阅</span></div>
           <div class="nr-what">在飞书群聊/私信直接 @ 机器人问数，支持定时订阅自动推送日报/周报；对话结果一键转飞书云文档，或导出 CSV / HTML / PDF。</div>
-          <div class="nr-val"><b>汇报要点</b>融入高频办公流，数据结论直达群聊与文档。</div>
+          <div class="nr-val"><b>核心价值</b>融入高频办公流，数据结论直达群聊与文档。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">03</span><span class="nr-title">开放与独立服务</span></div>
           <div class="nr-what">通过标准 MCP 协议把问数能力开放给外部 IDE 和 Agent；将「SQL 智能助手」与「独立知识问答」拆成独立服务进程，复用知识但物理隔离。</div>
-          <div class="nr-val"><b>汇报要点</b>一套能力多处复用，独立场景互不拖累。</div>
+          <div class="nr-val"><b>核心价值</b>一套能力多处复用，独立场景互不拖累。</div>
         </div>
       </div>
     </div>
@@ -359,17 +362,17 @@
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">04</span><span class="nr-title">JEV 智能决策与重排</span></div>
           <div class="nr-what">轻量级统一决策模块，毫秒级判断问题难易度、识别追问意图（换时间/换维度/换指标/新问题），并对召回的指标、表和文档精准重排。</div>
-          <div class="nr-val"><b>汇报要点</b>先把最准的口径和表筛出来，大幅减少选错表。</div>
+          <div class="nr-val"><b>核心价值</b>先把最准的口径和表筛出来，大幅减少选错表。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">05</span><span class="nr-title">自动分档与分档提示词</span></div>
           <div class="nr-what">按题意自动分成<b>低 / 中 / 高三档</b>：低档自动换轻量模型 + 精简提示词；高档才解锁顶级模型、34 种全量图式与多路并发下钻。</div>
-          <div class="nr-val"><b>汇报要点</b>不“杀鸡用牛刀”，简单题显著提速且省成本。</div>
+          <div class="nr-val"><b>核心价值</b>不“杀鸡用牛刀”，简单题显著提速且省成本。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num b">06</span><span class="nr-title">快车道直通</span></div>
           <div class="nr-what">命中「追问改时间窗 / 历史真题复用 / 单指标精确命中」三类场景时，直接跳过多轮思考循环，改写或编译 SQL 直奔内网执行。</div>
-          <div class="nr-val"><b>汇报要点</b>高频查数秒级出结果，体验接近固定报表。</div>
+          <div class="nr-val"><b>核心价值</b>高频查数秒级出结果，体验接近固定报表。</div>
         </div>
       </div>
     </div>
@@ -384,22 +387,22 @@
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">07</span><span class="nr-title">多引擎自主编排</span></div>
           <div class="nr-what">四引擎可插拔架构：<b>cc（Claude Code）</b>为主力，具备预热连接池和原生 <b>3 路并发下钻</b>；兼容 <b>codex</b> 容灾切流、<b>react</b> 轻量兜底、<b>agy</b> 沙箱试用。</div>
-          <div class="nr-val"><b>汇报要点</b>复杂归因深度够强，且不锁死单一模型厂商。</div>
+          <div class="nr-val"><b>核心价值</b>复杂归因深度够强，且不锁死单一模型厂商。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">08</span><span class="nr-title">统一工具与沙箱计算</span></div>
           <div class="nr-what">四引擎共用一套标准化工具：查权威口径与表血缘、编译执行 SQL；多步加工自动下沉同轮私有 <b>DuckDB 沙箱</b>，支持统计归因与建模预测。</div>
-          <div class="nr-val"><b>汇报要点</b>复杂同比/留存/预测用代码算，杜绝模型心算出错。</div>
+          <div class="nr-val"><b>核心价值</b>复杂同比/留存/预测用代码算，杜绝模型心算出错。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num b">09</span><span class="nr-title">SQL 安全防线与内网执行</span></div>
           <div class="nr-what">执行前必过 <b>7 道安全护栏</b>（只读禁写、方言清洗、防幻觉、口径与分/元单位、用户表权限、业务日粒度、防爆扫），按<b>提问人本人凭据</b>直查数仓，支持百万行分页。</div>
-          <div class="nr-val"><b>汇报要点</b>不越权、不写库、不拖垮数仓，口径与单位有兜底。</div>
+          <div class="nr-val"><b>核心价值</b>不越权、不写库、不拖垮数仓，口径与单位有兜底。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num d">10</span><span class="nr-title">内网结论生成与图表渲染</span></div>
           <div class="nr-what">全量真实数据留在内网，由<b>内网结论模型池</b>（GLM / DeepSeek / Qwen）读数出稿并过事实护栏；代码确定性绘制 <b>34 种图表</b>、表格与流程图流式上屏。</div>
-          <div class="nr-val"><b>汇报要点</b>真数零出境，图表由代码确定性绘制，美观不出错。</div>
+          <div class="nr-val"><b>核心价值</b>真数零出境，图表由代码确定性绘制，美观不出错。</div>
         </div>
       </div>
     </div>
@@ -414,22 +417,22 @@
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">11</span><span class="nr-title">知识库与自动同步</span></div>
           <div class="nr-what">严格执行「指标权威口径 &gt; 表元数据 &gt; 字段注释」三阶规则，配主备双向量检索与血缘图谱；每日凌晨自动发现新项目并刷新指标、表与维度。</div>
-          <div class="nr-val"><b>汇报要点</b>权威口径自动保持最新，减少人工维护负担。</div>
+          <div class="nr-val"><b>核心价值</b>权威口径自动保持最新，减少人工维护负担。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">12</span><span class="nr-title">统一数据存储（MySQL 8.4）</span></div>
           <div class="nr-what">全面收口升级至 <b>MySQL 8.4</b>，统一承载多轮会话、个人记忆与遗忘水位、项目文档、技能目录、审阅库、推荐池与跨实例任务锁。</div>
-          <div class="nr-val"><b>汇报要点</b>支持多实例高可用与并发安全，彻底告别本地文件锁。</div>
+          <div class="nr-val"><b>核心价值</b>支持多实例高可用与并发安全，彻底告别本地文件锁。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num">13</span><span class="nr-title">数仓与业务数据源</span></div>
           <div class="nr-what">直连生产 <b>StarRocks 分析数仓</b>、统一查询平台元数据与权限体系，以及 <b>Quick BI 看板</b>，保证问数结果与公司报表同源同口径。</div>
-          <div class="nr-val"><b>汇报要点</b>不建数据孤岛，问出来和报表看到的一模一样。</div>
+          <div class="nr-val"><b>核心价值</b>不建数据孤岛，问出来和报表看到的一模一样。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num b">14</span><span class="nr-title">可观测与自动复核</span></div>
           <div class="nr-what">全链路统一事件日志与五维 Token 计量；后台旁路侧车自动逐轮质检并输出每日简报；脱敏日志辅助定位坏例，优质轮次自动沉淀进真题库。</div>
-          <div class="nr-val"><b>汇报要点</b>效果和成本每天看得见，好结果沉淀下来反哺快车道。</div>
+          <div class="nr-val"><b>核心价值</b>效果和成本每天看得见，好结果沉淀下来反哺快车道。</div>
         </div>
       </div>
     </div>
@@ -469,7 +472,7 @@
       <img src="img/workflow.png" alt="智能问数引擎整体 5 步工作流" onclick="openLightbox(this.src)">
       <div class="fig-cap">
         <span>图 2：一次提问的端到端 5 步工作流（含快车道短路、数据安全红线与进化闭环）</span>
-        <button class="zoom-btn" onclick="openLightbox('img/workflow.png')">全屏高清放大</button>
+        <button class="zoom-btn" onclick="openLightbox(this.closest('.fig-card').querySelector('img').src)">全屏高清放大</button>
       </div>
     </div>
 
@@ -501,30 +504,116 @@
       </div>
     </div>
 
-    <!-- Executive Talk Tracks -->
-    <div id="pitch" class="talk-wrap">
-      <div class="talk-card">
-        <span class="talk-tag">30 秒电梯版</span>
-        <h3>一句话给大老板讲明白</h3>
-        <p class="talk-quote">
-          我们的智能问数引擎用<b>四层架构 + 一条数据安全红线</b>把“问数”做成标准化能力：问题进来先由 <b>JEV 自动分档</b>，简单题走<b>快车道秒出</b>，复杂题靠<b>多引擎并发下钻</b>；最关键的是<b>外部模型只看口径写 SQL，真实数据严格留在内网过 7 道安全网、由内网模型出结论并代码画图</b>，最后通过旁路自动复核把好答案沉淀成真题，越用越快、越用越准。
-        </p>
+    <!-- Section 4: Core Tools System -->
+  </section>
+
+  <section id="tools">
+    <div class="sec-head">
+      <div class="sec-eyebrow">PART 04 · CORE TOOLS</div>
+      <div class="sec-row">
+        <h2>四、核心能力底座：标准化工具体系（Tools）</h2>
+        <span class="sec-sub">四引擎共用同一份工具注册表，决定问数引擎“能查多准、算多深、做多稳”</span>
       </div>
-      <div class="talk-card main">
-        <span class="talk-tag">2 分钟汇报串讲稿</span>
-        <h3>照着这 4 点讲，条理清、不卡壳</h3>
-        <ul class="talk-steps">
-          <li data-n="1"><b>先讲全貌：</b>大家看整体架构图，自上而下就四层——接入层承接 BOKE 对话、飞书和订阅；调度层做快慢分流；核心引擎做取数和画图；底座管知识、MySQL 8.4 存储和自动复核。</li>
-          <li data-n="2"><b>再讲速度与成本：</b>以前无论多简单的问题都要走一遍重模型；现在加了 <b>JEV 决策、自动分档和分档提示词</b>，高频题走<b>快车道秒级出数</b>，简单题用轻量档，复杂归因才上高档和 3 路并发。</li>
-          <li data-n="3"><b>重点讲安全与可控：</b>大家看图里这条红线——外部强模型只看表结构和口径，绝不碰业务明细和个人凭据；SQL 进内网必过 <b>7 道护栏</b>并按个人权限查数，全量真数由<b>内网结论池</b>出稿，图表由代码确定性渲染，而且四引擎随时可切流、支持一键切回纯内网。</li>
-          <li data-n="4"><b>最后讲长期壁垒：</b>底座每天凌晨自动同步新项目、指标和血缘；每次问数都有统一日志和<b>旁路自动质检</b>，好结果自动沉淀进真题库反哺快车道，系统会越用越聪明。</li>
+    </div>
+
+    <div class="tools-intro">
+      <p>大模型本身只负责推理与规划，<b>真正落地干活靠的是我们沉淀的标准化 Tools 体系</b>：四引擎共用唯一实现与参数契约，新增一项工具全引擎同时具备；所有取数工具通过本地白名单隔离通道按用户凭据执行，模型全程不可见凭据。</p>
+      <div class="tools-stat">
+        <span class="t-pill">36 原子工具</span>
+        <span class="t-pill">5 聚合门面</span>
+        <span class="t-pill">热插拔内置插件</span>
+      </div>
+    </div>
+
+    <div class="tools-grid">
+      <div class="t-card hi">
+        <div class="tc-head">
+          <div class="tc-title"><span class="tc-num">01</span>口径、表结构与知识检索</div>
+          <span class="tc-sub">查得准的基础</span>
+        </div>
+        <ul class="t-list">
+          <li><b>指标口径召回：</b>检索权威指标定义、计算公式与业务说明</li>
+          <li><b>表结构与维度枚举：</b>语义定位目标表，加载字段元数据与枚举值</li>
+          <li><b>血缘与关系图谱：</b>查询表与指标间的血缘关联和推荐路径</li>
+          <li><b>SQL 真题库：</b>检索、引用或直跑已验证的历史优质真题</li>
+          <li><b>分析包与技能读取：</b>按需加载专题分析方法论（Skill / 分析包）</li>
+          <li><b>时间口径解析：</b>基于冻结北京时间统一解析“昨日 / 上周 / 同比窗”</li>
+        </ul>
+      </div>
+
+      <div class="t-card hi">
+        <div class="tc-head">
+          <div class="tc-title"><span class="tc-num">02</span>取数编译、执行与安全通道</div>
+          <span class="tc-sub">跑得稳的核心</span>
+        </div>
+        <ul class="t-list">
+          <li><b>权威口径编译 SQL：</b>登记指标优先走确定性编译，防止手工拼错口径</li>
+          <li><b>数仓执行与安全过门：</b>连过 7 道 SQL 安全护栏，按提问人凭据直查 StarRocks</li>
+          <li><b>平台元数据实时探测：</b>按个人权限直连查询平台探测最新表字段</li>
+          <li><b>表权限申权指引：</b>遇到无权查询的表自动登记并在结论末尾附申权链接</li>
+          <li><b>长查询任务管理：</b>后台异步等待、拉取执行回执或主动取消耗时查询</li>
+          <li><b>内网明细阅读：</b>确需核对敏感明细行时转交内网模型处理，严守数据红线</li>
+        </ul>
+      </div>
+
+      <div class="t-card">
+        <div class="tc-head">
+          <div class="tc-title"><span class="tc-num">03</span>多步计算、归因与建模分析</div>
+          <span class="tc-sub">算得深的武器</span>
+        </div>
+        <ul class="t-list">
+          <li><b>同批 DuckDB 沙箱：</b>多步关联、同比环比、留存漏斗用代码算准，杜绝模型心算</li>
+          <li><b>统计归因与时序预测：</b>执行维度贡献度拆解、异常检测与趋势预测建模</li>
+          <li><b>多分支并发委托：</b>复杂异动归因自动拆成最多 3 路子任务并行下钻</li>
+          <li><b>分析过程追踪：</b>实时记录归因假设与验证进度，防止多步分析跑偏</li>
+          <li><b>结论写作指导：</b>向内网结论模型池传递结构化分析框架与表达重点</li>
+        </ul>
+      </div>
+
+      <div class="t-card">
+        <div class="tc-head">
+          <div class="tc-title"><span class="tc-num">04</span>多源数据、多模态与公网补充</div>
+          <span class="tc-sub">看得全的触角</span>
+        </div>
+        <ul class="t-list">
+          <li><b>飞书文档只读解析：</b>直接读取用户发来的飞书文档与附件内容作为分析上下文</li>
+          <li><b>Quick BI 看板读取：</b>按提问人本人 QBI 权限直读线上看板数据，全流程不越线</li>
+          <li><b>内网视觉看图：</b>通过内网视觉模型解析用户上传的报表/界面截图</li>
+          <li><b>公网检索与 IP 归属地：</b>按开关补充版本公告、节假日或公网 IP 地域信息</li>
+          <li><b>高档示意图绘制：</b>复杂链路与机制按需生成清晰架构或流程示意图</li>
+        </ul>
+      </div>
+
+      <div class="t-card">
+        <div class="tc-head">
+          <div class="tc-title"><span class="tc-num">05</span>交付、定时订阅与个人记忆</div>
+          <span class="tc-sub">用得顺的闭环</span>
+        </div>
+        <ul class="t-list">
+          <li><b>一键转飞书云文档：</b>将本轮问数分析结论直接排版同步为可分享飞书文档</li>
+          <li><b>文件导出与会话文件管理：</b>即时导出 CSV / HTML / PDF，按会话隔离读写与清理</li>
+          <li><b>定时订阅任务管理：</b>对话内直接查询、新建、编辑或启停定时数据推送任务</li>
+          <li><b>多轮上下文与个人记忆：</b>回溯历史轮次，按人记住或忘掉个人分析习惯与口径偏好</li>
+        </ul>
+      </div>
+
+      <div class="t-card">
+        <div class="tc-head">
+          <div class="tc-title"><span class="tc-num">06</span>动态发现、门面聚合与热插拔插件</div>
+          <span class="tc-sub">扩得活的机制</span>
+        </div>
+        <ul class="t-list">
+          <li><b>工具按需发现与调用：</b>低频工具动态检索挂载，避免一次塞入过多工具撑爆上下文</li>
+          <li><b>5 大聚合门面：</b>将记忆、任务、工具、飞书、文件聚合分派，精简模型调用面</li>
+          <li><b>热插拔内置插件：</b>知识库、日志调查、源码读取按配置热启停，生效无需重启</li>
+          <li><b>核心保护契约：</b>严格禁止任何插件覆盖宿主核心业务与安全控制工具</li>
         </ul>
       </div>
     </div>
   </section>
 
   <footer>
-    智能问数引擎 brain-query · 架构与工作流说明（汇报简版 · 不含 ChatBI）
+    智能问数引擎 brain-query · 架构、工作流与核心工具说明
   </footer>
 </main>
 
