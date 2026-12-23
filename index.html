@@ -301,7 +301,7 @@
       <span class="hero-meta">四层架构 · 数据安全红线 · 标准化工具底座</span>
     </div>
     <h1>智能问数引擎：整体架构与工作流</h1>
-    <p class="hero-lead">一句话概括：业务人员<b>用日常语言提问，系统按公司统一的指标口径查数，并给出带图表的分析结论</b>；查数沿用提问人本人的数据权限，最终结论由公司内网模型生成。</p>
+    <p class="hero-lead">一句话概括：业务人员<b>用日常语言提问，系统按公司统一的指标口径查数，并给出带图表的分析结论</b>；查数沿用提问人本人的数据权限，最终结论由公司内部模型生成。</p>
     <div class="summary-strip">
       <div class="sum-item">
         <div class="sum-k">01 · 又快又省</div>
@@ -311,7 +311,7 @@
       <div class="sum-item">
         <div class="sum-k">02 · 准且安全</div>
         <div class="sum-v">数据安全边界控制</div>
-        <div class="sum-d">外部模型负责分析和写查询；查询前过 7 项安全检查，大批量明细不外发，结论由内网模型撰写。</div>
+        <div class="sum-d">查询前过 7 项安全检查；高档使用外部模型时只给少量样本，大批量明细不外发，结论由内部模型撰写。</div>
       </div>
       <div class="sum-item">
         <div class="sum-k">03 · 稳且进化</div>
@@ -332,7 +332,7 @@
     </div>
 
     <div class="fig-card">
-      <img src="img/arch.png?v=4" alt="智能问数引擎 brain-query 整体架构图" onclick="openLightbox(this.src)">
+      <img src="img/arch.png?v=5" alt="智能问数引擎 brain-query 整体架构图" onclick="openLightbox(this.src)">
       <div class="fig-cap">
         <span>图 1：智能问数引擎四层架构与数据安全边界</span>
         <button class="zoom-btn" onclick="openLightbox(this.closest('.fig-card').querySelector('img').src)">全屏高清放大</button>
@@ -341,7 +341,7 @@
 
     <div class="read-guide">
       <div class="rg-item"><div class="rg-n">1</div><div><b>从上往下看「四层」</b><span>业务接入 → 智能调度 → 核心引擎 → 知识与数据底座，逐层分工。</span></div></div>
-      <div class="rg-item"><div class="rg-n">2</div><div><b>看中间与右侧「红线」</b><span>一侧是外部模型分析和写查询，另一侧是公司内网查数、写结论。</span></div></div>
+      <div class="rg-item"><div class="rg-n">2</div><div><b>看中间与右侧「红线」</b><span>一侧是分析和写查询（高档用外部模型），另一侧是公司内网查数、写结论。</span></div></div>
       <div class="rg-item"><div class="rg-n">3</div><div><b>看最底一层「持续改进」</b><span>指标和知识每日自动同步，后台自动抽查回答质量。</span></div></div>
     </div>
   </section>
@@ -430,7 +430,7 @@
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num d">10</span><span class="nr-title">内网结论生成与图表渲染</span></div>
-          <div class="nr-what">完整查询结果留在内网，由<b>内网模型</b>（GLM / DeepSeek / Qwen）阅读并撰写结论；程序按实际数据绘制 <b>30 多种图表</b>和表格，边生成边显示。</div>
+          <div class="nr-what">完整查询结果留在内网，由<b>内部模型</b>（GLM / DeepSeek / Qwen）阅读并撰写结论；程序按实际数据绘制 <b>30 多种图表</b>和表格，边生成边显示。</div>
           <div class="nr-val"><b>核心价值</b>完整结果不出内网，图表与数据一致。</div>
         </div>
       </div>
@@ -470,17 +470,17 @@
     <div class="layer-block red-block">
       <div class="lb-head">
         <div class="lb-title"><span class="lb-pill">安全红线</span><h3>右侧贯穿：模型与数据安全边界</h3></div>
-        <span class="lb-oneliner">一句话：外部模型负责分析和写 SQL，完整数据由内网模型处理。</span>
+        <span class="lb-oneliner">一句话：低、中档用内部模型分析；高档用外部模型时只给少量样本。</span>
       </div>
       <div class="node-rows">
         <div class="nrow">
-          <div class="nr-name"><span class="nr-num">红线上方</span><span class="nr-title">外部强推理模型</span></div>
-          <div class="nr-what">负责分析思路和编写 SQL。能看到表结构、指标口径和少量查询结果（15 行以内可见全部，超过 15 行只给首尾共 3 行和各列统计）；<b>看不到登录信息和大批量明细</b>。</div>
-          <div class="nr-val"><b>控制措施</b>需要看明细时由内网模型阅读，只返回归纳结果。</div>
+          <div class="nr-name"><span class="nr-num">红线上方</span><span class="nr-title">外部模型（高档使用）</span></div>
+          <div class="nr-what">高档时负责分析思路和编写 SQL。能看到表结构、指标口径和少量查询结果（15 行以内可见全部，超过 15 行只给首尾共 3 行和各列统计）；<b>看不到登录信息和大批量明细</b>。</div>
+          <div class="nr-val"><b>控制措施</b>需要看明细时由内部模型阅读，只返回归纳结果。</div>
         </div>
         <div class="nrow">
           <div class="nr-name"><span class="nr-num r">红线下方</span><span class="nr-title">公司内网与结论模型</span></div>
-          <div class="nr-what">SQL 通过安全检查后在内网查数，完整结果保存在内网，由<b>内网模型</b>撰写最终结论。</div>
+          <div class="nr-what">SQL 通过安全检查后在内网查数，完整结果保存在内网，由<b>内部模型</b>撰写最终结论。</div>
           <div class="nr-val"><b>控制措施</b>大批量业务明细不发给外部模型。</div>
         </div>
       </div>
@@ -498,7 +498,7 @@
     </div>
 
     <div class="fig-card">
-      <img src="img/workflow.png?v=2" alt="智能问数引擎整体 5 步工作流" onclick="openLightbox(this.src)">
+      <img src="img/workflow.png?v=3" alt="智能问数引擎整体 5 步工作流" onclick="openLightbox(this.src)">
       <div class="fig-cap">
         <span>图 2：一次提问的 5 步工作流（含快车道和数据安全红线）</span>
         <button class="zoom-btn" onclick="openLightbox(this.closest('.fig-card').querySelector('img').src)">全屏高清放大</button>
@@ -517,7 +517,7 @@
         <p>自动分低/中/高三档并筛选资料。<b>命中快车道直接跳过第 3 步</b>。</p>
       </div>
       <div class="wfc">
-        <div class="wfc-top"><span class="wfc-num">03</span><span class="wfc-zone">外部模型</span></div>
+        <div class="wfc-top"><span class="wfc-num">03</span><span class="wfc-zone">分析模型</span></div>
         <h3>自主编排与写 SQL</h3>
         <p>按档位选模型，查指标口径、写 SQL；复杂问题分 <b>3 路同时分析</b>。</p>
       </div>
@@ -529,7 +529,7 @@
       <div class="wfc deep">
         <div class="wfc-top"><span class="wfc-num">05</span><span class="wfc-zone">内网出稿</span></div>
         <h3>内网出稿与沉淀</h3>
-        <p><b>内网模型</b>阅读完整结果写结论，程序绘制图表；后台抽查质量。</p>
+        <p><b>内部模型</b>阅读完整结果写结论，程序绘制图表；后台抽查质量。</p>
       </div>
     </div>
 
@@ -590,7 +590,7 @@
           <li><code>execute_sql</code><b>（数仓执行与安全过门）</b><span class="tb tb-core">三档常驻</span>：过 7 项安全检查后，用提问人账号查数仓</li>
           <li><code>task_output</code> / <code>task_cancel</code><b>（长查询任务管理）</b><span class="tb tb-core">三档常驻</span>：后台异步等待、拉取回执或主动取消耗时查询</li>
           <li><code>user_query</code><b>（平台元数据实时探测）</b><span class="tb tb-all">全档按需</span>：按个人权限直连查询平台探测最新表字段</li>
-          <li><code>detail_read</code><b>（内网明细阅读）</b><span class="tb tb-sys">外部模型时用</span>：需要看明细时交内网模型阅读，只返回归纳结果</li>
+          <li><code>detail_read</code><b>（内网明细阅读）</b><span class="tb tb-sys">外部模型时用</span>：需要看明细时交内部模型阅读，只返回归纳结果</li>
         </ul>
       </div>
 
@@ -601,7 +601,7 @@
         </div>
         <ul class="t-list">
           <li><code>sandbox_sql</code><b>（同批 DuckDB 沙箱）</b><span class="tb tb-core">三档常驻</span>：多步关联、同比环比、留存漏斗用代码算准，杜绝模型心算</li>
-          <li><code>conclude_brief</code><b>（结论写作指导）</b><span class="tb tb-core">三档常驻</span>：把结论要点和图表建议交给内网模型</li>
+          <li><code>conclude_brief</code><b>（结论写作指导）</b><span class="tb tb-core">三档常驻</span>：把结论要点和图表建议交给内部模型</li>
           <li><code>ml_analyze</code><b>（统计归因与时序预测）</b><span class="tb tb-mid">中/高档</span>：执行维度贡献度拆解、异常检测与趋势预测建模</li>
         </ul>
       </div>
@@ -652,7 +652,7 @@
       </div>
     </div>
     <div class="fig-card">
-      <img src="img/flow.png?v=4" alt="一次提问从进入平台到拿到结论的流程图" onclick="openLightbox(this.src)">
+      <img src="img/flow.png?v=5" alt="一次提问从进入平台到拿到结论的流程图" onclick="openLightbox(this.src)">
       <div class="fig-cap">
         <span>图 3：一次提问的完整处理流程，颜色表示执行者</span>
         <button class="zoom-btn" onclick="openLightbox(this.closest('.fig-card').querySelector('img').src)">全屏高清放大</button>
